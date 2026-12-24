@@ -1,32 +1,31 @@
 # Advanced SQL Puzzles
 
-This repository contains a collection of my SQL puzzles.  
+This is a collection of SQL puzzles I've written over the years. The puzzles folder includes a Markdown document with more than 50 of the toughest puzzles I could come up with. I hope you enjoy solving them as much as I enjoyed writing them.
 
-:keyboard:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;All SQL is written in Microsoft SQL Server T-SQL, unless otherwise noted.
+:brain:&nbsp;&nbsp;I also put together an [interactive SQL quiz](https://smpetersgithub.github.io/AdvancedSQLPuzzles/Quiz/). Pick a few topics and see how you do—each question includes an explanation of the answer.
 
-:star:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Please consider giving a star to this repository if you find its contents informative!
+:keyboard:&nbsp;&nbsp;The solutions use Microsoft SQL Server T-SQL. If you use another SQL dialect, an LLM can help translate them, though you'll want to check and test the results.
 
-:question:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;If you have any questions, please feel free to create a GitHub discussion. I am always happy to help out and explain different solutions.
+:star:&nbsp;&nbsp;If you find something useful here, consider giving the repository a star.
 
-:brain:&nbsp;&nbsp;I also have a a pretty cool quiz that I added to this repository. Test your SQL knowledge with the [interactive quiz](https://smpetersgithub.github.io/AdvancedSQLPuzzles/Quiz/), hosted on GitHub Pages!
-
+:question:&nbsp;&nbsp;Have a question or a different way to solve a puzzle? Start a GitHub discussion. I'm happy to talk through the solutions.
 
 ## Getting Started
 
-To get started, clone or download the repository to your local machine. If anything is unclear, please contact me, and I would be happy to assist.
+Browse the files here on GitHub, or clone or download the repository to work through the puzzles locally. You can take the quiz right in your browser without installing anything.
 
 ## About Me
 
-Greetings. I am Scott Peters, a resident of Austin, TX. I am always eager to collaborate with fellow SQL developers. I've probably written the word `SELECT` two hundred thousand times.  If you would like to connect, please don't hesitate to drop me a line.
+I'm Scott Peters, a SQL developer in Austin, Texas. I've probably written the word `SELECT` two hundred thousand times. I enjoy trading ideas with other SQL developers, so feel free to reach out.
 
-## Conclusion
+## Feedback
 
-:mailbox:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;If you find any inaccuracies, misspellings, bugs, dead links, etc., please report an issue! No detail is too small, and I appreciate all the help.
+:mailbox:&nbsp;&nbsp;If you spot an incorrect answer, a typo, a bug, or a broken link, please open an issue. Even small corrections help.
 
-:smile:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Happy coding!
+New puzzles and alternative solutions are welcome, too. You'll find more SQL articles, Python puzzles, and projects on my website:
 
-I hope you find this repository useful and informative, and I welcome any new puzzles or tips and tricks you may have. I also have a WordPress site where you can find my data analytics projects, Python puzzles, and blog.    
+**[Advanced SQL Puzzles](https://advancedsqlpuzzles.com)**
 
-**https://advancedsqlpuzzles.com**  
+:smile:&nbsp;&nbsp;Happy coding!
 
 <img src="./images/AdvancedSQLPuzzles_image.png" alt="Advanced SQL Puzzles Logo" width="200"/>
