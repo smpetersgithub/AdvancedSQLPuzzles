@@ -12,7 +12,7 @@ This directory contains my collection of SQL puzzles.  I hope you enjoy these pu
 
 As my list of puzzles continues to grow, I have decided to combine the puzzles into one single GitHub markdown file broken down into two different sections.
 
-*  In the first section, I have 64 of the most difficult puzzles I could create, randomly organized and in no specific order.  These are primarily set-based puzzles, interspersed with a small number of puzzles that require knowledge of constraints, specific data types, cursors, loops, etc...
+*  In the first section, I have 70+ of the most difficult puzzles I could create, randomly organized and in no specific order.  These are primarily set-based puzzles, interspersed with a small number of puzzles that require knowledge of constraints, specific data types, cursors, loops, etc...
 
 *  In the second set of puzzles, I have collected all the puzzles related to permutations, combinations, and sequences. Solving these puzzles will require a deeper knowledge of your SQL thinking, focusing on such constructs as using recursion or sequence objects to reach the desired output.
 
