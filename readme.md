@@ -1,12 +1,15 @@
 # Advanced SQL Puzzles
 
-This repository contains a collection of my SQL puzzles.  I also have a a pretty cool quiz that I added to this repository using GitHub Pages. 
+This repository contains a collection of my SQL puzzles.  
 
 :keyboard:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;All SQL is written in Microsoft SQL Server T-SQL, unless otherwise noted.
 
 :star:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Please consider giving a star to this repository if you find its contents informative!
 
 :question:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;If you have any questions, please feel free to create a GitHub discussion. I am always happy to help out and explain different solutions.
+
+:brain:&nbsp;&nbsp;I also have a a pretty cool quiz that I added to this repository. Test your SQL knowledge with the [interactive quiz](https://smpetersgithub.github.io/AdvancedSQLPuzzles/Quiz/), hosted on GitHub Pages!
+
 
 ## Getting Started
 
