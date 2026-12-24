@@ -1,6 +1,6 @@
 # Advanced SQL Puzzles
 
-This is a collection of SQL puzzles I've written over the years. The puzzles folder includes a Markdown document with more than 50 of the toughest puzzles I could come up with. I hope you enjoy solving them as much as I enjoyed writing them.
+This is a collection of SQL puzzles I've written over the years. The puzzles folder includes a Markdown document with more than 100 of the toughest puzzles I could come up with. I hope you enjoy solving them as much as I enjoyed writing them.
 
 :brain:&nbsp;&nbsp;I also put together an [interactive SQL quiz](https://smpetersgithub.github.io/AdvancedSQLPuzzles/Quiz/). Pick a few topics and see how you do—each question includes an explanation of the answer.
 
