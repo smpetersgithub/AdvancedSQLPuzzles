@@ -2,7 +2,7 @@
 
 This is a collection of SQL puzzles I've written over the years. The puzzles folder includes a Markdown document with more than 100 of the toughest puzzles I could come up with. I hope you enjoy solving them as much as I enjoyed writing them.
 
-:brain:&nbsp;&nbsp;I also put together an [interactive SQL quiz](https://smpetersgithub.github.io/AdvancedSQLPuzzles/Quiz/). Pick a few topics and see how you do—each question includes an explanation of the answer.
+:brain:&nbsp;&nbsp;I also put together an [interactive SQL quiz](https://smpetersgithub.github.io/AdvancedSQLPuzzles/Quiz/). Pick a few topics and see how you do—each question includes an explanation of the answer.  I am working on editing the questions, which I hope to finish by early 2027
 
 :keyboard:&nbsp;&nbsp;The solutions use Microsoft SQL Server T-SQL. If you use another SQL dialect, an LLM can help translate them, though you'll want to check and test the results.
 
