@@ -337,6 +337,7 @@ You are given the following tables: one listing the requirements for a space mis
 Write an SQL statement to identify which candidates meet the mission's requirements.  
 
 #### Candidates
+
 | Candidate ID | Description |
 |--------------|-------------|
 | 1001         | Geologist   |
@@ -1104,6 +1105,7 @@ You are employed by a company specializing in manufacturing various light bulbs.
 Your task is to analyze a table of orders with their respective requested delivery dates and ascertain whether each order can be completed and assembled by the specified delivery date.
 
 **Orders**
+
 | Order ID | Component | Days to Deliver |
 |----------|-----------|-----------------|
 | 1        | Aurora    | 7               |
@@ -1111,6 +1113,7 @@ Your task is to analyze a table of orders with their respective requested delive
 | 3        | SunRay    | 9               |
 
 **Manufacturing Time**
+
 | Product  |    Component    | Days to Manufacture |
 |----------|-----------------|---------------------|
 | Aurora   | Photon Coil     | 7                   |
@@ -1522,12 +1525,15 @@ Here is the expected output.
 Given a table of employee shifts and another table of their activities, merge the two tables and write an SQL statement that produces the desired output. If an employee is scheduled and has no activity planned, label the time frame as `Work`.
 
 **Schedule**    
+
+
 | Schedule ID | Start Time      | End Time        |
 |-------------|-----------------|-----------------|
 | A           | 10/1/2021 10:00 | 10/1/2021 15:00 |
 | B           | 10/1/2021 10:15 | 10/1/2021 12:15 |
 
 **Activity**    
+
 | Schedule ID | Activity | Start Time      | End Time        |
 |-------------|----------|-----------------|-----------------|
 | A           | Meeting  | 10/1/2021 10:00 | 10/1/2021 10:30 |
@@ -1716,6 +1722,7 @@ Here is the expected output.
 You are part of an office lottery pool where you keep a table of the winning lottery numbers along with a table of each ticket’s chosen numbers. If a ticket has some but not all the winning numbers, you win $10. If a ticket has all the winning numbers, you win $100. Calculate the total winnings for today’s drawing.
 
 **Winning Numbers**
+
 | Number |
 |--------|
 | 25     |
@@ -1723,6 +1730,7 @@ You are part of an office lottery pool where you keep a table of the winning lot
 | 78     |
 
 **Tickets**
+
 | Ticket ID | Number |
 |-----------|--------|
 | AAA       | 25     |
@@ -1750,6 +1758,7 @@ Here is the expected output.
 Conduct an audit on the following tables to identify products and their corresponding quantities that are either matching or unique to each table, and generate the expected output listed below.
 
 **Products A**
+
 | Product Name | Quantity |
 |--------------|----------|
 | Widget       | 7        |
@@ -1757,6 +1766,7 @@ Conduct an audit on the following tables to identify products and their correspo
 | Gizmo        | 3        |
 
 **Products B**
+
 | Product Name | Quantity |
 |--------------|----------|
 | Widget       | 7        |
@@ -2384,12 +2394,14 @@ Here is the expected output.
 You are tasked with providing the details of each batch from two tables: one detailing the start of each batch, and another chronicling the lines of SQL code, including the `GO` statements that separate batch ends. Write an SQL statement to create the expected output.
 
 **Batch Starts**
+
 | Batch | Batch Start |
 |-------|-------------|
 | A     | 1           |
 | A     | 5           |
 
 **Code Lines**
+
 | Batch | Line |          Syntax          |
 |-------|------|--------------------------|
 | A     | 1    | SELECT `*`               |
