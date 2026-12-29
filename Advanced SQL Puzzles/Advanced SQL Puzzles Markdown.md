@@ -2468,7 +2468,7 @@ You are given two tabes, `Status` and `StatusCode`.
 
 Return all rows from the `Status` table — but only if the `StatusCode` table contains at least one row. If `StatusCode` is empty, return no rows.
 
-**Status**
+**Status**    
 
 | StatusID | Status    |
 |----------|-----------|
@@ -2478,14 +2478,14 @@ Return all rows from the `Status` table — but only if the `StatusCode` table c
 | 4        | Completed |
 
 
-**StatusCode**
+**StatusCode**    
 
 | StatusCode  |
 |-------------|
 | AE-Z3FE34-D |
 
 
-If the `StatusCode` table is populated, the expected ouput is the following.
+If the `StatusCode` table is populated, the expected ouput is the following.    
 
 | StatusID | Status    |
 |----------|-----------|
@@ -2495,7 +2495,7 @@ If the `StatusCode` table is populated, the expected ouput is the following.
 | 4        | Completed |
 
 
-If the `StatusCode` table is empty, the expected output is the following.
+If the `StatusCode` table is empty, the expected output is the following.    
 
 | StatusID | Status |
 |----------|--------|
