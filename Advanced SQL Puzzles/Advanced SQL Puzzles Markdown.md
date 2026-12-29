@@ -336,7 +336,7 @@ You are given the following tables: one listing the requirements for a space mis
 
 Write an SQL statement to identify which candidates meet the mission's requirements.  
 
-#### Candidates
+#### Candidates    
 
 | Candidate ID | Description |
 |--------------|-------------|
