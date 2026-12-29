@@ -2495,10 +2495,7 @@ If the `StatusCode` table is populated, the expected ouput is the following.
 | 4        | Completed |
 
 
-If the `StatusCode` table is empty, the expected output is the following.    
-
-| StatusID | Status |
-|----------|--------|
+If the `StatusCode` table is empty, the output will be an empty set.
 
 [🔙 Back to Table of Contents](#table-of-contents)
 
