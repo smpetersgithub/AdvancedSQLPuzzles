@@ -153,6 +153,7 @@ You are tasked with auditing two shopping carts.
 Write an SQL statement to transform the following tables into the expected output.  
 
 **Cart 1**
+
 | Item  |
 |-------|
 | Sugar |
@@ -162,6 +163,7 @@ Write an SQL statement to transform the following tables into the expected outpu
 | Flour |
 
 **Cart 2**
+
 | Item   |
 |--------|
 | Sugar  |
