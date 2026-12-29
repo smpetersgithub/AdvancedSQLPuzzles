@@ -104,13 +104,7 @@ function renderSetup(focus = false) {
   }
   stats.append(el('span', '', 'No account needed'));
   copy.append(stats);
-  const art = el('div', 'hero-art');
-  art.setAttribute('aria-hidden', 'true');
-  const line = el('div'); line.append(el('strong', '', 'SELECT'), ' curiosity, practice');
-  const line2 = el('div'); line2.append(el('strong', '', 'FROM'), ' your_next_challenge');
-  const line3 = el('div'); line3.append(el('strong', '', 'WHERE'), ' learning = 1;');
-  art.append(line, line2, line3);
-  hero.append(copy, art);
+  hero.append(copy);
   app.append(hero);
 
   if (saved) {
