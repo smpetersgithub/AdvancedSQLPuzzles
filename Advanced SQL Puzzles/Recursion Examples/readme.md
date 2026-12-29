@@ -1,41 +1,47 @@
-# Recursion Examples
+### Hierarchical Relationships and Sequential Dependencies
 
-In this directory, you will find my collection of SQL scripts to solve various challenges using recursion.    
+Recursion is not limited to hierarchical data. It can also be used to process data that exhibits **sequential dependencies**.
 
-👓&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;I am always on the lookout for puzzles that can be solved using recursion. If you have any ideas or scripts you want to add to my collection, please get in touch with me!
+While a traditional hierarchy defines relationships between parent and child nodes, a sequential dependency defines a relationship between successive elements or states in a sequence.
 
-:keyboard:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The scripts provided are written in Microsoft SQL Server T-SQL, but you can easily modify them to fit your flavor of SQL.
+#### Explicit Hierarchies
 
-## About
+An explicit hierarchy exists when parent-child relationships are directly defined within the data.
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Recursion in SQL is a technique used to process hierarchical data, where a query can reference itself to process data in a recursive manner. It is commonly used in cases where a single row of data has multiple relationships with other rows in the same table, creating a parent-child relationship. The process starts with an initial query that returns a base case, and subsequent queries use the results of the previous query to process the data until a stop condition is reached. Recursion in SQL is implemented using Common Table Expressions (CTEs), which are temporary result sets defined within a `SELECT` statement and can be referenced within the same `SELECT` statement to perform the recursion.
+Common examples include:
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;In a hierarchical structure, each element (or "node") has a parent-child relationship with other elements. This is commonly represented in organizational charts, file systems, and nested data models, among others. Each node in the hierarchy is linked to one parent node and zero or more child nodes.
+- **Organizational charts:** Employees report to managers, forming a hierarchical structure within an organization.
+- **File systems:** Directories contain files and other directories.
+- **Bills of materials:** Products are composed of assemblies, subassemblies, and individual components.
+- **Family trees:** Individuals are connected through ancestral relationships.
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Data can have an implicit or an explicit hierarchy.**
+Recursive Common Table Expressions (CTEs) allow us to traverse these relationships without knowing the depth of the hierarchy in advance.
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;An example of an **explicit hierarchy** is an organizational chart of a company. Each employee has a direct manager, and the top-level manager is at the root of the hierarchy.
+#### Sequential Dependencies
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;An example of an **implicit hierarchy** can be found in numbers, dates, words, and sentences; where the hierarchy is inferred.  These types of data structures are generally not considered hierarchical structures in the traditional sense.
+Numbers, dates, words, and sentences are not necessarily hierarchical structures in the traditional sense. However, their inherent ordering can be exploited to construct recursive solutions.
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A numbers table can be considered to have an implicit hierarchy because each number depends on the previous number in the sequence. The hierarchy is implicit because it is not explicitly stored in the table but can be derived from the relationship between the numbers. This type of hierarchy can be helpful when you need to perform operations on sequences of numbers, such as generating a series of dates or calculating the cumulative sum of values.
+Examples include:
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Dates, words, and sentences also have an implicit hierarchy.
+- **Numbers:** The next integer in a sequence can be derived by adding one to the current integer.
+- **Dates:** The next date in a sequence can be derived by adding one day to the current date.
+- **Words:** Characters occupy specific positions within a word. Rearranging the letters in "angel" can produce "glean," an entirely different word.
+- **Sentences:** The order of words contributes to the meaning and grammatical structure of a sentence.
+- **Fibonacci sequences:** Each subsequent number is calculated from the sum of the two preceding numbers.
+- **Running calculations:** The current result can be calculated using the result of a previous iteration.
 
-*  Dates are a hierarchy, as the date October 16th, 2023 cannot exist without October 15th, 2023.
-*  The letters in the word "angel" must be printed in a specific order.  The letter "a" must come before the letter "n", and so on...  If they are not printed in the correct order, you may spell "glean", which is an entirely new word with a different meaning.
-*  Also, sentences have an implicit hierarchy.  The sentence "The cat sat on the mat" must have a specific word order for it to be logical. 
+In each of these examples, recursion can be used to navigate, generate, or manipulate a sequence by deriving the next step from the current state.
 
-Lastly, providing a solution using recursion rather than a loop-based solution isn't necessarily a best practice.  This is best highlighted in the book "T-SQL Querying" by Ben-Gan, Sarka, Machanic, and Farlee ...
+Although an ordered sequence does not necessarily imply a dependency, a recursive solution can establish one by using the results of the previous iteration to calculate the next.
 
-> "The main benefits I see in recursive queries are the brevity of the code and the ability to traverse graph structures based only on the parent and child IDs. The main drawback of recursive queries is performance. They tend to perform less efficiently than alternative methods, even your own loop-based solutions. With recursive queries, you don't have any control over the worktable; for example, you can't define your own indexes on it, you can't define how to filter the rows from the previous round, and so on.  If you know how to optimize T-SQL code, you can usually get better performance with your own solution." 
+#### The Underlying Principle
 
----
+Regardless of whether we are traversing a hierarchy or processing a sequential dependency, a recursive solution generally consists of three fundamental components:
 
-:mailbox:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;If you find any inaccuracies, misspellings, bugs, dead links, etc., please report an issue!  No detail is too small, and I appreciate all the help.
+1. **Base Case (Anchor Member):** Establishes the initial state or starting point of the recursion.
+2. **Recursive Relationship (Recursive Member):** Defines how the results of the previous iteration are used to produce the next iteration.
+3. **Termination Condition:** Determines when the recursion ends. In a recursive CTE, recursion naturally terminates when the recursive member returns no additional rows.
 
-:smile:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Happy coding!
+> Recursion does not require a traditional hierarchy; it requires a base case, a recursive relationship, and a termination condition.
 
-I hope you find this repository useful and informative, and I welcome any new puzzles or tips and tricks you may have. I also have a WordPress site where you can find my data analytics projects, Python puzzles, and blog.
-
-https://advancedsqlpuzzles.com
+Recognizing these patterns allows us to apply recursion to a wide variety of SQL challenges beyond traditional hierarchical data processing.
