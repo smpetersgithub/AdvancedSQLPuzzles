@@ -44,7 +44,7 @@
       "category": "ACID",
       "topic": "Concurrency Control",
       "dialect": "SQL concepts",
-      "prompt": "What term describes coordinating concurrent transactions to preserve data consistency?",
+      "prompt": "What term describes multiple transactions being in progress during overlapping periods?",
       "contexts": [],
       "tables": [],
       "choices": [
@@ -54,21 +54,21 @@
         },
         {
           "id": "B",
-          "text": "Serialization alone"
+          "text": "Serialization"
         },
         {
           "id": "C",
-          "text": "Concurrency control"
+          "text": "Concurrency"
         },
         {
           "id": "D",
-          "text": "Data compression"
+          "text": "Compression"
         }
       ],
       "correctAnswers": [
         "C"
       ],
-      "explanation": "Concurrency control coordinates overlapping transactions using mechanisms such as locking, versioning, or validation.",
+      "explanation": "Concurrency means that multiple transactions are in progress during overlapping periods. Concurrency control manages their interactions to preserve data consistency.",
       "source": "ACID-Concurrency Control-D-NoPic-id14.txt"
     },
     {
@@ -116,19 +116,19 @@
       "choices": [
         {
           "id": "A",
-          "text": "Optimistic concurrency control"
+          "text": "Optimistic"
         },
         {
           "id": "B",
-          "text": "Exclusive table locking for every read"
+          "text": "Pessimistic"
         },
         {
           "id": "C",
-          "text": "Disabling transactions"
+          "text": "Read Committed"
         },
         {
           "id": "D",
-          "text": "Disabling integrity constraints"
+          "text": "Serializable"
         }
       ],
       "correctAnswers": [
@@ -153,15 +153,15 @@
         },
         {
           "id": "B",
-          "text": "A slow query with no resource waits"
+          "text": "A transaction waiting for another transaction to release a lock"
         },
         {
           "id": "C",
-          "text": "A transaction that has committed"
+          "text": "A transaction canceled after exceeding its lock wait timeout"
         },
         {
           "id": "D",
-          "text": "An index containing duplicate values"
+          "text": "Two transactions updating the same row, causing one transaction’s changes to overwrite the other’s"
         }
       ],
       "correctAnswers": [
@@ -242,7 +242,7 @@
       "category": "ACID",
       "topic": "Table Lock",
       "dialect": "SQL Server",
-      "prompt": "Which lock covers an entire table rather than an individual row or page?",
+      "prompt": "Which of the following are lock granularities or scopes used by SQL Server? Select all that apply.",
       "contexts": [],
       "tables": [],
       "choices": [
@@ -264,9 +264,12 @@
         }
       ],
       "correctAnswers": [
-        "A"
+        "A",
+        "B",
+        "C",
+        "D"
       ],
-      "explanation": "A table lock has table-level granularity. Its lock mode determines which other operations are compatible: shared table locks can allow multiple readers, while an exclusive table lock blocks incompatible access.",
+      "explanation": "SQL Server can lock rows, pages, entire tables, and ranges of index keys. These describe the resources or scope being locked. Lock modes, such as shared and exclusive, determine which concurrent operations are compatible.",
       "source": "ACID-Table Lock-A-NoPic-id20.txt"
     },
     {
@@ -309,31 +312,31 @@
       "category": "ACID",
       "topic": "Transaction Define",
       "dialect": "SQL concepts",
-      "prompt": "What term describes one or more database operations treated as a single unit of work?",
+      "prompt": "What term describes one or more database operations treated as a single unit of work that can be committed or rolled back?",
       "contexts": [],
       "tables": [],
       "choices": [
         {
           "id": "A",
-          "text": "A transaction"
+          "text": "Transaction"
         },
         {
           "id": "B",
-          "text": "An index"
+          "text": "Batch"
         },
         {
           "id": "C",
-          "text": "A data type"
+          "text": "Stored procedure"
         },
         {
           "id": "D",
-          "text": "A schema name"
+          "text": "Session"
         }
       ],
       "correctAnswers": [
         "A"
       ],
-      "explanation": "A transaction groups one or more operations into a logical unit that can be committed or rolled back.",
+      "explanation": "A transaction groups operations into a unit that can be committed or rolled back. A batch groups statements for execution, a stored procedure contains reusable code, and a session represents a connection’s working context.",
       "source": "ACID-Transaction Define-B-NoPic-id22.txt"
     },
     {
@@ -383,19 +386,19 @@
       "choices": [
         {
           "id": "A",
-          "text": "Choose disk file placement"
+          "text": "Define tables, columns, and primary and foreign keys"
         },
         {
           "id": "B",
-          "text": "Capture and validate a high-level business data model"
+          "text": "Identify business entities, their relationships, and business rules"
         },
         {
           "id": "C",
-          "text": "Choose index fill factors"
+          "text": "Choose indexes, partitions, and storage structures"
         },
         {
           "id": "D",
-          "text": "Calculate a backup retention bill"
+          "text": "Define user accounts, permissions, and database roles"
         }
       ],
       "correctAnswers": [
@@ -449,19 +452,19 @@
       "choices": [
         {
           "id": "A",
-          "text": "The set of permitted values for an attribute"
+          "text": "The set of values an attribute is permitted to contain"
         },
         {
           "id": "B",
-          "text": "The number of rows in a relation"
+          "text": "The set of values currently stored for an attribute"
         },
         {
           "id": "C",
-          "text": "A list of disk pages"
+          "text": "The set of attributes that uniquely identifies a tuple"
         },
         {
           "id": "D",
-          "text": "The name of the current database user"
+          "text": "The set of rules governing relationships between relations"
         }
       ],
       "correctAnswers": [
@@ -486,15 +489,15 @@
         },
         {
           "id": "B",
-          "text": "An index page"
+          "text": "A property that describes a person, object, event, or concept"
         },
         {
           "id": "C",
-          "text": "A SQL execution plan"
+          "text": "An association between two or more people, objects, events, or concepts"
         },
         {
           "id": "D",
-          "text": "A set of database backups"
+          "text": "A rule that restricts the values or relationships permitted in a data model"
         }
       ],
       "correctAnswers": [
@@ -527,7 +530,7 @@
         },
         {
           "id": "D",
-          "text": "A domain"
+          "text": "Domain Entity"
         }
       ],
       "correctAnswers": [
@@ -540,9 +543,9 @@
       "id": "sql-029",
       "legacyId": 29,
       "category": "Architecture",
-      "topic": "Physical Model",
+      "topic": "Logical Model",
       "dialect": "Relational theory",
-      "prompt": "During which modeling stage are candidate keys, relationships, and integrity requirements expressed in the logical schema?",
+      "prompt": "During which modeling stage are candidate keys, relationships, and integrity requirements defined?",
       "contexts": [],
       "tables": [],
       "choices": [
@@ -552,127 +555,60 @@
         },
         {
           "id": "B",
-          "text": "Disk-format selection only"
+          "text": "Conceptual modeling"
         },
         {
           "id": "C",
-          "text": "Backup execution"
+          "text": "Physical modeling"
         },
         {
           "id": "D",
-          "text": "Query execution"
+          "text": "Database deployment"
         }
       ],
       "correctAnswers": [
         "A"
       ],
-      "explanation": "Logical design specifies data structure and integrity requirements. Physical implementation translates these requirements into a particular DBMS's DDL and storage choices.",
+      "explanation": "Logical modeling defines the data structures, keys, and integrity requirements. Conceptual modeling captures business entities and rules; physical modeling maps the design to a particular DBMS and storage structures.",
       "source": "Architecture-Physical Model-B-NoPic-id29.txt"
-    },
-    {
-      "id": "sql-030",
-      "legacyId": 30,
-      "category": "Architecture",
-      "topic": "Ternary Relationship",
-      "dialect": "Relational theory",
-      "prompt": "Which example explicitly describes a single ternary relationship?",
-      "contexts": [],
-      "tables": [],
-      "choices": [
-        {
-          "id": "A",
-          "text": "A supplier supplies a particular part to a particular project, with each fact involving all three"
-        },
-        {
-          "id": "B",
-          "text": "A customer places an order, represented by one customer–order relationship"
-        },
-        {
-          "id": "C",
-          "text": "A book has a title"
-        },
-        {
-          "id": "D",
-          "text": "An employee belongs to a department"
-        }
-      ],
-      "correctAnswers": [
-        "A"
-      ],
-      "explanation": "The supplier–part–project fact associates all three entity types in one relationship. Merely naming three entities does not establish a ternary relationship; many such models use two binary relationships instead.",
-      "source": "Architecture-Ternary Relationship-D-NoPic-id30.txt"
-    },
-    {
-      "id": "sql-031",
-      "legacyId": 31,
-      "category": "Cursor",
-      "topic": "Commit",
-      "dialect": "SQL Server",
-      "prompt": "In SQL Server, what happens to an open cursor when a transaction commits and `CURSOR_CLOSE_ON_COMMIT` is `ON`?",
-      "contexts": [],
-      "tables": [],
-      "choices": [
-        {
-          "id": "A",
-          "text": "The open cursor closes"
-        },
-        {
-          "id": "B",
-          "text": "The cursor must move to its next row"
-        },
-        {
-          "id": "C",
-          "text": "The cursor automatically becomes a temporary table"
-        },
-        {
-          "id": "D",
-          "text": "COMMIT can never affect an open cursor"
-        }
-      ],
-      "correctAnswers": [
-        "A"
-      ],
-      "explanation": "With that setting enabled, committing closes open cursors. With it disabled, committing does not automatically close them; other DBMSs have their own cursor holdability rules.",
-      "source": "Cursor-Commit-D-NoPic-id31.txt"
     },
     {
       "id": "sql-032",
       "legacyId": 32,
       "category": "Cursor",
-      "topic": "Cursor Attributes",
-      "dialect": "Oracle PL/SQL",
-      "prompt": "Which Oracle PL/SQL explicit-cursor attributes are valid? Select all that apply.",
+      "topic": "Cursor Functions",
+      "dialect": "SQL Server",
+      "prompt": "Which of the following are SQL Server cursor functions? Select all that apply.",
       "contexts": [],
       "tables": [],
       "choices": [
         {
           "id": "A",
-          "text": "%ISOPEN"
+          "text": "@@FETCH_STATUS"
         },
         {
           "id": "B",
-          "text": "%NOTFOUND"
+          "text": "CURSOR_STATUS"
         },
         {
           "id": "C",
-          "text": "%ROWCOUNT"
+          "text": "@@CURSOR_ROWS"
         },
         {
           "id": "D",
-          "text": "%FOUND"
+          "text": "%ISOPEN"
         },
         {
           "id": "E",
-          "text": "%TYPE"
+          "text": "%FOUND"
         }
       ],
       "correctAnswers": [
         "A",
         "B",
-        "C",
-        "D"
+        "C"
       ],
-      "explanation": "`%ISOPEN` reports whether the cursor is open. `%FOUND` and `%NOTFOUND` describe the last fetch, and `%ROWCOUNT` counts fetched rows. Before the first fetch, `%FOUND` and `%NOTFOUND` are `NULL`.",
+      "explanation": "SQL Server provides `@@FETCH_STATUS`, `CURSOR_STATUS`, and `@@CURSOR_ROWS` for obtaining cursor information. `%ISOPEN` and `%FOUND` are Oracle PL/SQL cursor attributes.",
       "source": "Cursor-Cursor Attributes-A,B,C,F-NoPic-id32.txt"
     },
     {
@@ -687,19 +623,19 @@
       "choices": [
         {
           "id": "A",
-          "text": "A cursor"
+          "text": "Cursor"
         },
         {
           "id": "B",
-          "text": "A collation"
+          "text": "Common table expression"
         },
         {
           "id": "C",
-          "text": "A foreign key"
+          "text": "Temporary table"
         },
         {
           "id": "D",
-          "text": "A savepoint"
+          "text": "Scalar-valued function"
         }
       ],
       "correctAnswers": [
@@ -707,39 +643,6 @@
       ],
       "explanation": "A cursor provides controlled traversal of a query result. Depending on its type and the DBMS, it may also support positioned updates or deletes.",
       "source": "Cursor-Define-C-NoPic-id33.txt"
-    },
-    {
-      "id": "sql-034",
-      "legacyId": 34,
-      "category": "Cursor",
-      "topic": "Fetch Datatype",
-      "dialect": "Oracle PL/SQL",
-      "prompt": "In Oracle PL/SQL, an explicit cursor's `FETCH ... INTO` can target which of the following?",
-      "contexts": [],
-      "tables": [],
-      "choices": [
-        {
-          "id": "A",
-          "text": "Scalar variables or a compatible record"
-        },
-        {
-          "id": "B",
-          "text": "Only string literals"
-        },
-        {
-          "id": "C",
-          "text": "Only table names"
-        },
-        {
-          "id": "D",
-          "text": "An index definition"
-        }
-      ],
-      "correctAnswers": [
-        "A"
-      ],
-      "explanation": "A regular PL/SQL fetch can populate scalar variables or a compatible record. `BULK COLLECT INTO` is a separate form that fetches into collections.",
-      "source": "Cursor-Fetch Datatype-B-NoPic-id34.txt"
     },
     {
       "id": "sql-035",
@@ -780,8 +683,13 @@
       "category": "Dependency",
       "topic": "Dependents and Determinants",
       "dialect": "Relational theory",
-      "prompt": "Assume `(ID, Activity)` is the primary key and each activity has one fixed fee. Which statements follow? Select all that apply.",
+      "prompt": "Given the following relation, which statements are true? Select all that apply.",
       "contexts": [
+        {
+          "label": "Business rules",
+          "language": "text",
+          "text": "ID identifies a student.\nStudents may enroll in multiple activities, and each activity may have multiple students.\nA student can enroll in a particular activity only once.\nEach activity has one fixed fee.\nAssume no additional functional dependencies beyond those implied by these rules."
+        },
         {
           "label": "Question data and SQL",
           "text": "+----+------------+-----+\n  | ID |  Activity  | Fee |\n  +----+------------+-----+\n  | 1  | Basketball | $50 |\n  | 1  | Chess      | $20 |\n  | 2  | Soccer     | $50 |\n  | 3  | Tennis     | $50 |\n  | 3  | Swimming   | $25 |\n  | 4  | Chess      | $20 |\n  +----+------------+-----+",
@@ -796,15 +704,15 @@
         },
         {
           "id": "B",
-          "text": "Fee is partially dependent on the primary key"
+          "text": "Fee is partially dependent on the composite key {ID, Activity}"
         },
         {
           "id": "C",
-          "text": "Fee determines every student's ID"
+          "text": "Fee determines ID"
         },
         {
           "id": "D",
-          "text": "(ID, Activity) is the stated primary key"
+          "text": "{ID, Activity} is a candidate key"
         }
       ],
       "correctAnswers": [
@@ -812,7 +720,7 @@
         "B",
         "D"
       ],
-      "explanation": "`Activity → Fee` makes Fee dependent on Activity and partially dependent on the composite key `(ID, Activity)`. Activity alone is a proper subset of that key.",
+      "explanation": "The business rules make {ID, Activity} a candidate key: the pair identifies an enrollment, and neither attribute alone does. Activity determines Fee, so Fee depends on a proper subset of that composite key. Fee does not determine ID.",
       "source": "Dependency-Dependents and Determinants-A,B,D-Pic-id36.txt"
     },
     {
@@ -837,7 +745,7 @@
       "correctAnswers": [
         "A"
       ],
-      "explanation": "Yes. Equal A values must imply equal B values in every legal instance. More generally, either side can be a set of attributes.",
+      "explanation": "In `A → B`, A determines B: any two rows with the same A value must also have the same B value. For example, if `EmployeeID → EmployeeName`, each employee ID determines one employee name. Different employee IDs can still have the same name.",
       "source": "Dependency-Dependents and Determinants-True-NoPic-id37.txt"
     },
     {
@@ -856,15 +764,15 @@
         },
         {
           "id": "B",
-          "text": "Deadlock"
+          "text": "Multivalued dependency"
         },
         {
           "id": "C",
-          "text": "Collation"
+          "text": "Join dependency"
         },
         {
           "id": "D",
-          "text": "Partition elimination"
+          "text": "Inclusion dependency"
         }
       ],
       "correctAnswers": [
@@ -872,85 +780,6 @@
       ],
       "explanation": "A functional dependency `X → Y` means that any two tuples agreeing on X must also agree on Y.",
       "source": "Dependency-Functional Dependency-A-NoPic-id38.txt"
-    },
-    {
-      "id": "sql-039",
-      "legacyId": 39,
-      "category": "Dependency",
-      "topic": "Multivalued Identify Example 1",
-      "dialect": "Relational theory",
-      "prompt": "Does this sample satisfy the multivalued dependency `Product →→ Vendor`?",
-      "contexts": [
-        {
-          "label": "Question data and SQL",
-          "text": "+---------+---------------------+-----------------+\n  | Product | Vendor              | Product Name    |\n  +---------+---------------------+-----------------+\n  | RDBMS   | Microsoft Corp.     | SQL Server      |\n  | RDBMS   | Oracle Corp.        | Oracle Database |\n  | RDBMS   | IBM                 | DB2             |\n  | RDBMS   | Amazon Web Services | Aurora          |\n  +---------+---------------------+-----------------+",
-          "language": "text"
-        }
-      ],
-      "tables": [],
-      "choices": [
-        {
-          "id": "A",
-          "text": "Yes: several vendors for a product category are sufficient"
-        },
-        {
-          "id": "B",
-          "text": "No: the required vendor–product-name combinations are missing"
-        },
-        {
-          "id": "C",
-          "text": "Yes: every three-column table has this dependency"
-        },
-        {
-          "id": "D",
-          "text": "It cannot be tested on a displayed instance"
-        }
-      ],
-      "correctAnswers": [
-        "B"
-      ],
-      "explanation": "No. For RDBMS, pairing Microsoft with SQL Server and Oracle with Oracle Database would require the swapped combinations as well. Those combinations are absent, so Vendor and Product Name are not independent given Product.",
-      "source": "Dependency-Multivalued Identify Example 1-B,C-Pic-id39.txt"
-    },
-    {
-      "id": "sql-040",
-      "legacyId": 40,
-      "category": "Dependency",
-      "topic": "Multivalued Identify Example 2",
-      "dialect": "Relational theory",
-      "prompt": "Assume vendors and product types vary independently for each product category. Which MVDs are implied?",
-      "contexts": [
-        {
-          "label": "Question data and SQL",
-          "text": "+---------+-----------------+--------------+\n  | Product | Vendor          | Product Type |\n  +---------+-----------------+--------------+\n  | RDBMS   | Microsoft Corp. | Database     |\n  | RDBMS   | Oracle Corp.    | Database     |\n  | RDBMS   | Microsoft Corp. | Cloud        |\n  | RDBMS   | Oracle Corp.    | Cloud        |\n  +---------+-----------------+--------------+",
-          "language": "text"
-        }
-      ],
-      "tables": [],
-      "choices": [
-        {
-          "id": "A",
-          "text": "Product →→ Vendor"
-        },
-        {
-          "id": "B",
-          "text": "Product →→ ProductType"
-        },
-        {
-          "id": "C",
-          "text": "Vendor → Product as a functional dependency"
-        },
-        {
-          "id": "D",
-          "text": "Product → Vendor as a functional dependency"
-        }
-      ],
-      "correctAnswers": [
-        "A",
-        "B"
-      ],
-      "explanation": "The stated rule implies `Product →→ Vendor` and `Product →→ ProductType`. For each Product, every permitted vendor–type combination must be represented.",
-      "source": "Dependency-Multivalued Identify Example 2-A,B,C-Pic-id40.txt"
     },
     {
       "id": "sql-041",
@@ -970,7 +799,7 @@
       "choices": [
         {
           "id": "A",
-          "text": "Fee depends on no key"
+          "text": "Fee is fully functionally dependent on the composite key"
         },
         {
           "id": "B",
@@ -978,11 +807,11 @@
         },
         {
           "id": "C",
-          "text": "Fee determines ID"
+          "text": "Fee is independent of the composite key"
         },
         {
           "id": "D",
-          "text": "The stated dependency proves BCNF"
+          "text": "Fee determines the composite key"
         }
       ],
       "correctAnswers": [
@@ -997,25 +826,25 @@
       "category": "Dependency",
       "topic": "Partial Dependency Relation",
       "dialect": "Relational theory",
-      "prompt": "Given candidate key (A, B), non-prime C, and B → C, which descriptions of the functional dependency (A, B) → C apply? Select all that apply.",
+      "prompt": "A relation has a composite candidate key (A, B). Attribute C is not part of any candidate key, and B → C holds. How can the dependency (A, B) → C be classified? Select all that apply.",
       "contexts": [],
       "tables": [],
       "choices": [
         {
           "id": "A",
-          "text": "Partial functional dependency"
+          "text": "A partial functional dependency"
         },
         {
           "id": "B",
-          "text": "Functional dependency"
+          "text": "A functional dependency"
         },
         {
           "id": "C",
-          "text": "Nontrivial functional dependency"
+          "text": "A nontrivial functional dependency"
         },
         {
           "id": "D",
-          "text": "No dependency exists"
+          "text": "A full functional dependency"
         }
       ],
       "correctAnswers": [
@@ -1023,7 +852,7 @@
         "B",
         "C"
       ],
-      "explanation": "B determines non-prime C, so C is partially dependent on candidate key (A, B). By augmentation, (A, B) also determines C. The dependency is nontrivial because C is not part of its determinant.",
+      "explanation": "B alone determines C, so C depends on only part of the composite key. The dependency is therefore partial rather than full. It is also nontrivial because C is not included in (A, B).",
       "source": "Dependency-Partial Dependency Relation-A,B,C-NoPic-id42.txt"
     },
     {
@@ -1032,7 +861,7 @@
       "category": "Dependency",
       "topic": "Partial Dependency",
       "dialect": "SQL concepts",
-      "prompt": "What is a functional dependency of a non-prime attribute on a proper subset of a candidate key called?",
+      "prompt": "A non-prime attribute depends on only part of a composite candidate key. What is this called?",
       "contexts": [],
       "tables": [],
       "choices": [
@@ -1042,21 +871,21 @@
         },
         {
           "id": "B",
-          "text": "Deadlock"
+          "text": "Full functional dependency"
         },
         {
           "id": "C",
-          "text": "Join algorithm"
+          "text": "Trivial functional dependency"
         },
         {
           "id": "D",
-          "text": "Collation"
+          "text": "Multivalued dependency"
         }
       ],
       "correctAnswers": [
         "A"
       ],
-      "explanation": "A partial dependency exists when a proper subset of a candidate key determines the attribute. It remains dependent on the whole key as well, but does not require all key attributes.",
+      "explanation": "A partial dependency occurs when an attribute depends on fewer than all the attributes in a composite candidate key. For example, if (StudentID, CourseID) is a candidate key and CourseID → CourseName, then CourseName is partially dependent on that key.",
       "source": "Dependency-Partial Dependency-C-NoPic-id43.txt"
     },
     {
@@ -1079,17 +908,17 @@
         },
         {
           "id": "C",
-          "text": "A violation of every candidate key"
+          "text": "Completely nontrivial functional dependency"
         },
         {
           "id": "D",
-          "text": "No functional dependency"
+          "text": "Partial functional dependency"
         }
       ],
       "correctAnswers": [
         "A"
       ],
-      "explanation": "It is a trivial functional dependency because its right-hand attributes are included in its left-hand attributes.",
+      "explanation": "A dependency is trivial when every attribute on the right also appears on the left. In B → B, both sides contain B, so the dependency always holds.",
       "source": "Dependency-Trivial Relation-A,D-NoPic-id44.txt"
     },
     {
@@ -1162,19 +991,19 @@
       "choices": [
         {
           "id": "A",
-          "text": "Converting source representations to consistent formats and definitions"
+          "text": "Converting source values to consistent formats, units, and definitions"
         },
         {
           "id": "B",
-          "text": "Deleting every duplicate across all systems regardless of meaning"
+          "text": "Combining records that refer to the same real-world entity"
         },
         {
           "id": "C",
-          "text": "Adding more disk partitions"
+          "text": "Summarizing detailed records into totals for reporting"
         },
         {
           "id": "D",
-          "text": "Encrypting each column with a different key"
+          "text": "Preserving earlier versions of records to track changes over time"
         }
       ],
       "correctAnswers": [
@@ -1207,7 +1036,7 @@
         },
         {
           "id": "D",
-          "text": "Index fragmentation"
+          "text": "Fragmentation"
         }
       ],
       "correctAnswers": [
@@ -1228,19 +1057,19 @@
       "choices": [
         {
           "id": "A",
-          "text": "Discovering patterns, relationships, or anomalies using analytical techniques"
+          "text": "Discovering patterns, relationships, or anomalies in data"
         },
         {
           "id": "B",
-          "text": "Copying files without examining their contents"
+          "text": "Extracting and combining data from multiple source systems"
         },
         {
           "id": "C",
-          "text": "Creating foreign-key constraints"
+          "text": "Summarizing data into predefined reports and dashboards"
         },
         {
           "id": "D",
-          "text": "Deleting historical warehouse rows"
+          "text": "Correcting inconsistent, incomplete, or duplicate data"
         }
       ],
       "correctAnswers": [
@@ -1255,37 +1084,58 @@
       "category": "DW",
       "topic": "Dimension Types",
       "dialect": "Dimensional modeling",
-      "prompt": "Which statement about the dimensional-modeling concepts listed below is correct?",
-      "contexts": [
-        {
-          "label": "Given information",
-          "text": "Slowly changing dimension\nConformed dimension\nJunk dimension\nDegenerate dimension\nRole-playing dimension\nOutrigger dimension\nShrunken dimension\nCalendar date dimension",
-          "language": "text"
-        }
-      ],
+      "prompt": "Which of the following are recognized dimension types or concepts in dimensional modeling? Select all that apply.",
+      "contexts": [],
       "tables": [],
       "choices": [
         {
           "id": "A",
-          "text": "All of the listed concepts are recognized"
+          "text": "Slowly changing dimension"
         },
         {
           "id": "B",
-          "text": "Only slowly changing and junk dimensions are recognized"
+          "text": "Conformed dimension"
         },
         {
           "id": "C",
-          "text": "A degenerate dimension always requires its own dimension table"
+          "text": "Junk dimension"
         },
         {
           "id": "D",
-          "text": "Role-playing dimensions are not used in dimensional models"
+          "text": "Degenerate dimension"
+        },
+        {
+          "id": "E",
+          "text": "Role-playing dimension"
+        },
+        {
+          "id": "F",
+          "text": "Outrigger dimension"
+        },
+        {
+          "id": "G",
+          "text": "Shrunken dimension"
+        },
+        {
+          "id": "H",
+          "text": "Calendar date dimension"
+        },
+        {
+          "id": "I",
+          "text": "Clustered dimension"
         }
       ],
       "correctAnswers": [
-        "A"
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
       ],
-      "explanation": "All eight terms are recognized dimensional-modeling concepts. For example, a junk dimension groups low-cardinality flags, a role-playing dimension is used in different roles, and a degenerate dimension is a fact-table identifier without a separate dimension table.",
+      "explanation": "All listed concepts except \"Clustered dimension\" are recognized dimensional-modeling concepts. \"Clustered dimension\" is not a standard dimension type; clustering describes a storage or indexing concept.",
       "source": "DW-Dimension Types-I-NoPic-id50.txt"
     },
     {
@@ -1300,19 +1150,19 @@
       "choices": [
         {
           "id": "A",
-          "text": "Integrate data for reporting and analysis"
+          "text": "Integrate historical data from multiple sources for reporting and analysis"
         },
         {
           "id": "B",
-          "text": "Replace all operational transactions with spreadsheets"
+          "text": "Process day-to-day business transactions with immediate updates"
         },
         {
           "id": "C",
-          "text": "Store only one current row for an entire organization"
+          "text": "Maintain backup copies of operational databases for disaster recovery"
         },
         {
           "id": "D",
-          "text": "Avoid all historical information"
+          "text": "Exchange operational data between applications to keep them synchronized"
         }
       ],
       "correctAnswers": [
@@ -1333,19 +1183,19 @@
       "choices": [
         {
           "id": "A",
-          "text": "A dimension combining low-cardinality flags and indicators"
+          "text": "A dimension that combines low-cardinality flags and indicators"
         },
         {
           "id": "B",
-          "text": "A table holding deleted records exclusively"
+          "text": "A dimension that preserves historical attribute values by adding new rows"
         },
         {
           "id": "C",
-          "text": "A table that contains only corrupt data"
+          "text": "A dimension shared across multiple fact tables with consistent meanings"
         },
         {
           "id": "D",
-          "text": "A list of unused indexes"
+          "text": "A dimension referenced multiple times by a fact table for different purposes"
         }
       ],
       "correctAnswers": [
@@ -1360,17 +1210,17 @@
       "category": "DW",
       "topic": "OLAP",
       "dialect": "SQL concepts",
-      "prompt": "What does OLAP stand for, and what is it used for?",
+      "prompt": "What does OLAP stand for?",
       "contexts": [],
       "tables": [],
       "choices": [
         {
           "id": "A",
-          "text": "Online analytical processing, supporting analysis across dimensions"
+          "text": "Online analytical processing"
         },
         {
           "id": "B",
-          "text": "Online application programming, used only for web routing"
+          "text": "Online application programming"
         },
         {
           "id": "C",
@@ -1399,19 +1249,19 @@
       "choices": [
         {
           "id": "A",
-          "text": "Dimension information is normalized into related tables"
+          "text": "Dimension hierarchies are normalized across related tables"
         },
         {
           "id": "B",
-          "text": "Every dimension must be one JSON string"
+          "text": "Dimension hierarchies are flattened into a single table per dimension"
         },
         {
           "id": "C",
-          "text": "It contains no fact table"
+          "text": "Multiple fact tables share a common set of dimension tables"
         },
         {
           "id": "D",
-          "text": "Its definition requires every table to have the same primary key"
+          "text": "Fact tables store only dimension keys and contain no measures"
         }
       ],
       "correctAnswers": [
@@ -1444,7 +1294,7 @@
         },
         {
           "id": "D",
-          "text": "A table that stores only SQL statements"
+          "text": "A central dimension table connected to multiple fact tables"
         }
       ],
       "correctAnswers": [
@@ -1463,7 +1313,7 @@
       "contexts": [
         {
           "label": "SQL",
-          "text": "-- Anti-semi join: customers with no matching sale.\nSELECT c.*\nFROM dbo.Customers AS c\nWHERE NOT EXISTS\n(\n    SELECT 1\n    FROM dbo.Sales AS s\n    WHERE s.CustomerID = c.CustomerID\n);",
+          "text": "SELECT c.*\nFROM dbo.Customers AS c\nWHERE NOT EXISTS\n(\n    SELECT 1\n    FROM dbo.Sales AS s\n    WHERE s.CustomerID = c.CustomerID\n);",
           "language": "sql"
         }
       ],
@@ -1483,7 +1333,7 @@
         },
         {
           "id": "D",
-          "text": "Merge join algorithm"
+          "text": "Merge join"
         }
       ],
       "correctAnswers": [
@@ -1491,45 +1341,6 @@
       ],
       "explanation": "An anti-semi join returns qualifying rows from the first input when no match exists in the second. `NOT EXISTS` expresses this directly without multiplying customer rows.",
       "source": "Joins-Anti Join-B-Pic-id56.txt"
-    },
-    {
-      "id": "sql-057",
-      "legacyId": 57,
-      "category": "Joins",
-      "topic": "Complex Subquery",
-      "dialect": "SQL Server",
-      "prompt": "Which customers have not ordered any product ordered by John?",
-      "contexts": [
-        {
-          "label": "Question data and SQL",
-          "text": "Customers\n   +-------------+--------+---------+\n   | Customer ID |  Name  | Country |\n   +-------------+--------+---------+\n   | 1           | John   | USA     |\n   | 2           | Maria  | Mexico  |\n   | 3           | Ahmed  | Egypt   |\n   | 4           | Sakura | Japan   |\n   | 5           | Pierre | France  |\n   +-------------+--------+---------+\n   \n   Orders\n   +----------+-------------+---------+\n   | Order ID | Customer ID | Product |\n   +----------+-------------+---------+\n   | 1        | 1           | Apples  |\n   | 2        | 1           | Bananas |\n   | 3        | 2           | Grapes  |\n   | 4        | 4           | Oranges |\n   | 5        | 5           | Apples  |\n   +----------+-------------+---------+\n   \n\n   SELECT CustomerID, Name, Country\n   FROM Customers\n   WHERE CustomerID NOT IN (\n   SELECT CustomerID \n   FROM Orders \n   WHERE Product IN (\n       SELECT Product\n       FROM Orders \n       WHERE CustomerID = (\n           SELECT CustomerID\n           FROM Customers \n           WHERE Name = 'John'\n       )\n   )\n   );",
-          "language": "text"
-        }
-      ],
-      "tables": [],
-      "choices": [
-        {
-          "id": "A",
-          "text": "Maria, Ahmed, and Sakura"
-        },
-        {
-          "id": "B",
-          "text": "John and Pierre"
-        },
-        {
-          "id": "C",
-          "text": "John only"
-        },
-        {
-          "id": "D",
-          "text": "All five customers"
-        }
-      ],
-      "correctAnswers": [
-        "A"
-      ],
-      "explanation": "John ordered Apples and Bananas. Customers 1 and 5 ordered at least one of those products and are excluded, leaving Maria, Ahmed, and Sakura.",
-      "source": "Joins-Complex Subquery-A-Pic-id57.txt"
     },
     {
       "id": "sql-058",
@@ -1574,47 +1385,8 @@
         "B",
         "C"
       ],
-      "explanation": "A, B, and C return the two Detroit customer rows for this sample. D is uncorrelated: its subquery finds singleton cities, so NOT EXISTS is false for every outer row. These queries are not generally interchangeable: A can duplicate customers with more than one same-city partner, and C needs care with nullable cities.",
+      "explanation": "Queries A, B, and C return the two Detroit customer rows. Query D’s uncorrelated subquery returns rows, making its `NOT EXISTS` condition false for every customer.",
       "source": "Joins-Customers From Same City-A,B,C-Pic-id58.txt"
-    },
-    {
-      "id": "sql-059",
-      "legacyId": 59,
-      "category": "Joins",
-      "topic": "Full Outer Join",
-      "dialect": "SQL Server",
-      "prompt": "What rows does this `FULL OUTER JOIN` return?",
-      "contexts": [
-        {
-          "label": "Question data and SQL",
-          "text": "CartA\n   +--------+----------+\n   | Fruit  | Quantity |\n   +--------+----------+\n   | Apple  | 17       |\n   | Peach  | 20       |\n   | <NULL> | 5        |\n   +--------+----------+\n   \n   CartB\n   +--------+----------+\n   | Fruit  | Quantity |\n   +--------+----------+\n   | Apple  | 17       |\n   | Peach  | 20       |\n   | <NULL> | <NULL>   |\n   +--------+----------+\n   \n   SELECT a.Fruit AS FruitA, \n      b.Fruit AS FruitB, \n      a.Quantity - b.Quantity AS Quantity\n   FROM   CartA a FULL OUTER JOIN\n      CartB b ON a.Fruit = b.Fruit;",
-          "language": "text"
-        }
-      ],
-      "tables": [],
-      "choices": [
-        {
-          "id": "A",
-          "text": "Four rows: matching Apple and Peach rows with difference 0, plus two separate null-fruit rows with NULL differences"
-        },
-        {
-          "id": "B",
-          "text": "Three rows, with the two null-fruit rows matched together"
-        },
-        {
-          "id": "C",
-          "text": "Four rows, with a difference of 5 for the unmatched CartA null-fruit row"
-        },
-        {
-          "id": "D",
-          "text": "No rows"
-        }
-      ],
-      "correctAnswers": [
-        "A"
-      ],
-      "explanation": "Apple and Peach match and produce zero differences. The two null-fruit rows do not match under `=`, so each appears separately with null-extended columns; both differences are `NULL`.",
-      "source": "Joins-Full Outer Join-A-Pic-id59.txt"
     },
     {
       "id": "sql-060",
@@ -1622,31 +1394,31 @@
       "category": "Joins",
       "topic": "Select within Select",
       "dialect": "SQL Server",
-      "prompt": "What happens if a scalar subquery in a `SELECT` list returns zero, one, or multiple rows?",
+      "prompt": "In SQL Server, how does the number of rows returned by a scalar subquery affect its result when used in a `SELECT` list?",
       "contexts": [],
       "tables": [],
       "choices": [
         {
           "id": "A",
-          "text": "Zero rows give NULL; one row gives its value; multiple rows cause an error"
+          "text": "Zero rows return NULL; one row returns its value; multiple rows cause an error"
         },
         {
           "id": "B",
-          "text": "Zero rows remove the outer row; multiple rows are silently summed"
+          "text": "Zero rows return NULL; one row returns its value; multiple rows return the first value"
         },
         {
           "id": "C",
-          "text": "Every scalar subquery behaves exactly like an unrestricted outer join"
+          "text": "Zero rows exclude the outer row; one row returns its value; multiple rows duplicate the outer row"
         },
         {
           "id": "D",
-          "text": "A scalar subquery can never appear in a SELECT list"
+          "text": "Zero rows cause an error; one row returns its value; multiple rows cause an error"
         }
       ],
       "correctAnswers": [
         "A"
       ],
-      "explanation": "In SQL Server, zero rows yield `NULL`, one row supplies its value, and more than one row causes a scalar-subquery error.",
+      "explanation": "A scalar subquery supplies a single value. If it returns no rows, its result is `NULL`. If it returns more than one row, SQL Server raises an error.",
       "source": "Joins-Select within Select-B-Pic-id60.txt"
     },
     {
@@ -1655,7 +1427,7 @@
       "category": "Joins",
       "topic": "Self Join Identify",
       "dialect": "SQL Server",
-      "prompt": "Which INNER JOIN clause, with aliases a and b, can replace the CROSS JOIN and WHERE predicate in this query without changing its results?",
+      "prompt": "Which replacement for the `CROSS JOIN` and `WHERE` clause preserves this query’s results?",
       "contexts": [
         {
           "label": "SQL",
@@ -1671,21 +1443,21 @@
         },
         {
           "id": "B",
-          "text": "INNER JOIN cte_Average AS b with no ON clause"
+          "text": "INNER JOIN cte_Average AS b ON a.Salary >= b.Average"
         },
         {
           "id": "C",
-          "text": "LEFT JOIN cte_Average AS b ON 1 = 0"
+          "text": "LEFT JOIN cte_Average AS b ON a.Salary > b.Average"
         },
         {
           "id": "D",
-          "text": "CROSS JOIN cte_Average AS b with the salary filter removed"
+          "text": "INNER JOIN cte_Average AS b ON a.Salary < b.Average"
         }
       ],
       "correctAnswers": [
         "A"
       ],
-      "explanation": "`Employees AS a INNER JOIN cte_Average AS b ON a.Salary > b.Average` expresses the same matching condition. The aggregate CTE produces one average row for the input.",
+      "explanation": "Moving the salary condition into an inner join’s `ON` clause preserves the qualifying rows.",
       "source": "Joins-Self Join Identify-B,D-Pic-id61.txt"
     },
     {
@@ -1757,7 +1529,7 @@
         },
         {
           "id": "D",
-          "text": "A cursor"
+          "text": "Cross join"
         }
       ],
       "correctAnswers": [
@@ -1765,31 +1537,6 @@
       ],
       "explanation": "A semi-join returns each qualifying outer row without returning matching inner columns or adding a row for every inner match.",
       "source": "Joins-Semi Join-B-Pic-id63.txt"
-    },
-    {
-      "id": "sql-064",
-      "legacyId": 64,
-      "category": "Joins",
-      "topic": "Subquery Order By Clause",
-      "dialect": "SQL Server",
-      "prompt": "In SQL Server, can a subquery contain `ORDER BY` in a permitted context such as `TOP` or `OFFSET/FETCH`?",
-      "contexts": [],
-      "tables": [],
-      "choices": [
-        {
-          "id": "A",
-          "text": "True"
-        },
-        {
-          "id": "B",
-          "text": "False"
-        }
-      ],
-      "correctAnswers": [
-        "A"
-      ],
-      "explanation": "Yes. Ordering can determine which rows a row-limiting operation chooses. It does not guarantee the presentation order of the outer query.",
-      "source": "Joins-Subquery Order By Clause-True-NoPic-id64.txt"
     },
     {
       "id": "sql-065",
@@ -1870,75 +1617,36 @@
       "source": "Key-Attribute Closure-B-NoPic-id66.txt"
     },
     {
-      "id": "sql-067",
-      "legacyId": 67,
-      "category": "Key",
-      "topic": "Candidate Key Identity",
-      "dialect": "Relational theory",
-      "prompt": "The business rules declare (ID, ItemNumber) as a candidate key; neither ID nor ItemNumber is unique alone, and dates are not guaranteed unique. Which listed set is the declared candidate key?",
-      "contexts": [
-        {
-          "label": "Question data and SQL",
-          "text": "+----+-------------+----------+--------+------------+------------+\n   | ID | Item Number | Quantity | Price  | Start Date |  End Date  |\n   +----+-------------+----------+--------+------------+------------+\n   | 1  | 001         | 10       | $20    | 2022-01-01 | 2022-01-10 |\n   | 1  | 002         | 10       | $20    | 2022-01-01 | 2022-01-10 |\n   | 2  | 001         | 8        | $18    | 2022-02-01 | 2022-02-10 |\n   | 3  | 001         | 12       | $20    | 2022-03-01 | 2022-03-10 |\n   +----+-------------+----------+--------+------------+------------+",
-          "language": "text"
-        }
-      ],
-      "tables": [],
-      "choices": [
-        {
-          "id": "A",
-          "text": "StartDate and EndDate"
-        },
-        {
-          "id": "B",
-          "text": "ID alone"
-        },
-        {
-          "id": "C",
-          "text": "ItemNumber and EndDate"
-        },
-        {
-          "id": "D",
-          "text": "ID and ItemNumber"
-        }
-      ],
-      "correctAnswers": [
-        "D"
-      ],
-      "explanation": "The question explicitly declares (ID, ItemNumber) to be a candidate key. Key constraints apply to all legal data, not just accidental uniqueness in a small sample. The displayed dates do not establish a business key.",
-      "source": "Key-Candidate Key Identity-D-Pic-id67.txt"
-    },
-    {
       "id": "sql-068",
       "legacyId": 68,
       "category": "Key",
       "topic": "Candidate Key",
       "dialect": "SQL concepts",
-      "prompt": "What is a candidate key?",
+      "prompt": "Which definition best describes a candidate key?",
       "contexts": [],
       "tables": [],
       "choices": [
         {
           "id": "A",
-          "text": "A minimal attribute set that uniquely identifies each tuple"
+          "text": "A minimal set of attributes that uniquely identifies each tuple"
         },
         {
           "id": "B",
-          "text": "Every attribute in a database"
+          "text": "Any set of attributes that uniquely identifies each tuple, even if some attributes are unnecessary"
         },
         {
           "id": "C",
-          "text": "A column that must contain duplicate values"
+          "text": "The candidate key selected as the table’s primary identifier"
         },
         {
           "id": "D",
-          "text": "Any attribute selected for display"
+          "text": "A set of attributes constrained to reference a key in another or the same table"
         }
       ],
       "correctAnswers": [
         "A"
       ],
-      "explanation": "A candidate key is a minimal set of attributes that uniquely identifies each tuple in every legal relation instance. Minimal means no proper subset is also a key.",
+      "explanation": "A candidate key uniquely identifies each tuple and is minimal: removing any attribute would lose that guarantee. One candidate key may be selected as the primary key.",
       "source": "Key-Candidate Key-D-NoPic-id68.txt"
     },
     {
@@ -1953,19 +1661,19 @@
       "choices": [
         {
           "id": "A",
-          "text": "A key containing two or more attributes"
+          "text": "A key consisting of two or more attributes"
         },
         {
           "id": "B",
-          "text": "A concatenated display string with no uniqueness rule"
+          "text": "A key generated independently of business data"
         },
         {
           "id": "C",
-          "text": "A key that must be randomly generated"
+          "text": "A candidate key not selected as the primary key"
         },
         {
           "id": "D",
-          "text": "A foreign key with exactly one column"
+          "text": "A key consisting of exactly one attribute"
         }
       ],
       "correctAnswers": [
@@ -1975,45 +1683,12 @@
       "source": "Key-Composite Key-C-NoPic-id69.txt"
     },
     {
-      "id": "sql-070",
-      "legacyId": 70,
-      "category": "Key",
-      "topic": "Compound",
-      "dialect": "SQL concepts",
-      "prompt": "Using the convention that a compound key is a composite key made from foreign-key components, which definition matches?",
-      "contexts": [],
-      "tables": [],
-      "choices": [
-        {
-          "id": "A",
-          "text": "A composite key made from foreign-key components"
-        },
-        {
-          "id": "B",
-          "text": "A key whose columns must have different data types"
-        },
-        {
-          "id": "C",
-          "text": "Any key that cannot become a primary key"
-        },
-        {
-          "id": "D",
-          "text": "A key that automatically guarantees third normal form"
-        }
-      ],
-      "correctAnswers": [
-        "A"
-      ],
-      "explanation": "Under this convention, a compound key combines foreign-key components to identify a row, as in a junction table. Many sources use “compound” and “composite” interchangeably.",
-      "source": "Key-Compound-A-NoPic-id70.txt"
-    },
-    {
       "id": "sql-071",
       "legacyId": 71,
       "category": "Key",
       "topic": "Natural Key",
       "dialect": "SQL concepts",
-      "prompt": "Which identifier is a surrogate key under the stated descriptions?",
+      "prompt": "Which identifier is a surrogate key?",
       "contexts": [],
       "tables": [],
       "choices": [
@@ -2056,15 +1731,15 @@
         },
         {
           "id": "B",
-          "text": "Nullable and intentionally duplicated"
+          "text": "Unique, nullable, and stable over time"
         },
         {
           "id": "C",
-          "text": "Always made from meaningful text"
+          "text": "Non-null, stable, and unique only within each page"
         },
         {
           "id": "D",
-          "text": "Guaranteed to remain unchanged solely because PRIMARY KEY was declared"
+          "text": "Unique, non-null, and frequently reassigned to different rows"
         }
       ],
       "correctAnswers": [
@@ -2079,7 +1754,7 @@
       "category": "Key",
       "topic": "PK vs Unique Not Null",
       "dialect": "Relational theory",
-      "prompt": "In SQL Server, which statement correctly compares these two alternative table definitions? They are alternatives, not one script to execute together.",
+      "prompt": "In SQL Server, which statements about these two alternative table definitions are correct? Select all that apply.",
       "contexts": [
         {
           "label": "Question data and SQL",
@@ -2091,15 +1766,15 @@
       "choices": [
         {
           "id": "A",
-          "text": "Statement 1 rejects nulls; Statement 2 permits a null under SQL Server's unique-key rules"
+          "text": "Statement 1 rejects NULL values in StudentID"
         },
         {
           "id": "B",
-          "text": "They have identical constraint roles"
+          "text": "Statement 2 permits one NULL value in StudentID"
         },
         {
           "id": "C",
-          "text": "UNIQUE cannot use a clustered index"
+          "text": "A UNIQUE constraint cannot use a clustered index"
         },
         {
           "id": "D",
@@ -2107,9 +1782,10 @@
         }
       ],
       "correctAnswers": [
-        "A"
+        "A",
+        "B"
       ],
-      "explanation": "Statement 1 declares a primary key, which is non-null. Statement 2 explicitly allows NULL and enforces a UNIQUE constraint under SQL Server rules. Both can be clustered. Adding NOT NULL would align allowed values but would not give UNIQUE the designated primary-key role.",
+      "explanation": "A primary key requires non-null, unique values. SQL Server’s single-column `UNIQUE` constraint permits one `NULL` when the column is nullable. Both constraints can use clustered indexes.",
       "source": "Key-PK vs Unique Not Null-C-Pic-id73.txt"
     },
     {
@@ -2143,6 +1819,10 @@
         {
           "id": "D",
           "text": "{A, B, C, D, E, F}"
+        },
+        {
+          "id": "E",
+          "text": "{B, D}"
         }
       ],
       "correctAnswers": [
@@ -2151,7 +1831,7 @@
         "C",
         "D"
       ],
-      "explanation": "Every option determines all attributes. In particular, `(C, D)` determines A, B, and F directly, and D determines E. Also A alone determines B and C, then AB determines the remaining attributes.",
+      "explanation": "All listed sets except {B, D} are superkeys. The minimal superkeys (candidate keys) are {A} and {C, D}.",
       "source": "Key-Superkeys-A,B,D-NoPic-id74.txt"
     },
     {
@@ -2166,19 +1846,19 @@
       "choices": [
         {
           "id": "A",
-          "text": "An identifier introduced for row identity without business meaning"
+          "text": "An identifier generated solely to identify rows, with no business meaning"
         },
         {
           "id": "B",
-          "text": "A key made only of customer names"
+          "text": "An identifier derived from existing business attributes"
         },
         {
           "id": "C",
-          "text": "A mandatory replacement for every foreign key"
+          "text": "A candidate key not selected as the primary key"
         },
         {
           "id": "D",
-          "text": "A key that must be composite"
+          "text": "A set of columns that references a key in another or the same table"
         }
       ],
       "correctAnswers": [
@@ -2268,7 +1948,7 @@
       "category": "Logic",
       "topic": "Gaps and Islands",
       "dialect": "SQL concepts",
-      "prompt": "What common SQL problem category includes merging overlapping date intervals?",
+      "prompt": "Which common SQL problem involves combining overlapping date ranges into the non-overlapping ranges shown below?",
       "contexts": [
         {
           "label": "Question data and SQL",
@@ -2284,21 +1964,21 @@
         },
         {
           "id": "B",
-          "text": "Deadlock detection"
+          "text": "Relational division"
         },
         {
           "id": "C",
-          "text": "Keyset cursor positioning"
+          "text": "Running totals"
         },
         {
           "id": "D",
-          "text": "Index fill-factor selection"
+          "text": "Top N per group"
         }
       ],
       "correctAnswers": [
         "A"
       ],
-      "explanation": "This is a gaps-and-islands problem: overlapping intervals are grouped into islands and each island is reduced to its earliest start and latest end.",
+      "explanation": "Overlapping date ranges are grouped into islands. Each island is represented by its earliest start date and latest end date.",
       "source": "Logic-Gaps and Islands-C-Pic-id78.txt"
     },
     {
@@ -2347,7 +2027,7 @@
       "category": "Logic",
       "topic": "Relational Division Examples",
       "dialect": "SQL concepts",
-      "prompt": "Which statement correctly classifies the three tasks listed below?",
+      "prompt": "True or false: All three tasks below are examples of relational division.",
       "contexts": [
         {
           "label": "Given information",
@@ -2359,25 +2039,17 @@
       "choices": [
         {
           "id": "A",
-          "text": "All three are examples of relational division"
+          "text": "True"
         },
         {
           "id": "B",
-          "text": "Only employee skills matching"
-        },
-        {
-          "id": "C",
-          "text": "Only product-bundle matching"
-        },
-        {
-          "id": "D",
-          "text": "None; division concerns numeric arithmetic only"
+          "text": "False"
         }
       ],
       "correctAnswers": [
         "A"
       ],
-      "explanation": "Each task asks for an entity associated with every member of a required set. That is relational division, commonly expressed with double NOT EXISTS or appropriately designed grouping and counting.",
+      "explanation": "Each task seeks entities associated with every member of a required set, which is the defining pattern of relational division.",
       "source": "Logic-Relational Division Examples-D-NoPic-id80.txt"
     },
     {
@@ -2406,11 +2078,11 @@
         },
         {
           "id": "C",
-          "text": "Deadlock detection"
+          "text": "Relational difference"
         },
         {
           "id": "D",
-          "text": "Cursor fetching"
+          "text": "Windowing"
         }
       ],
       "correctAnswers": [
@@ -2437,7 +2109,7 @@
       "choices": [
         {
           "id": "A",
-          "text": "None: all five statements are correct"
+          "text": "All five statements are correct"
         },
         {
           "id": "B",
@@ -2476,7 +2148,7 @@
       "choices": [
         {
           "id": "A",
-          "text": "None: all four statements are correct"
+          "text": "All four statements are correct"
         },
         {
           "id": "B",
@@ -2537,51 +2209,12 @@
       "source": "Normal Forms-0NF Identify Wiki Example-A-Pic-id84.txt"
     },
     {
-      "id": "sql-085",
-      "legacyId": 85,
-      "category": "Normal Forms",
-      "topic": "0NF Identify",
-      "dialect": "Relational theory",
-      "prompt": "If each student–lab assignment must be represented separately, does the displayed list-in-a-cell design meet the intended 1NF design?",
-      "contexts": [
-        {
-          "label": "Question data and SQL",
-          "text": "+-------+-------+---------------------+\n| Name  | Major |      Lab Rooms      |\n+-------+-------+---------------------+\n| John  | EE    | LR101, LR201, LR697 |\n| Emily | CS    | LR842               |\n| Leroy | ME    | LR414, LR122        |\n+-------+-------+---------------------+",
-          "language": "text"
-        }
-      ],
-      "tables": [],
-      "choices": [
-        {
-          "id": "A",
-          "text": "No, the cell contains several independently meaningful lab assignments"
-        },
-        {
-          "id": "B",
-          "text": "Yes, a delimiter always guarantees first normal form"
-        },
-        {
-          "id": "C",
-          "text": "Yes, any value that fits in a varchar satisfies every normal form"
-        },
-        {
-          "id": "D",
-          "text": "No, because student names must be numeric"
-        }
-      ],
-      "correctAnswers": [
-        "A"
-      ],
-      "explanation": "No. Treating several lab assignments as a list in one cell hides independently meaningful values. Model them as rows in a StudentLab relation.",
-      "source": "Normal Forms-0NF Identify-A-Pic-id85.txt"
-    },
-    {
       "id": "sql-086",
       "legacyId": 86,
       "category": "Normal Forms",
       "topic": "1NF Identify Multiple Candidate Keys",
       "dialect": "Relational theory",
-      "prompt": "Assume candidate keys `ID` and `(StudentID, CourseCode)`, and `CourseCode → CourseName`. What is the highest normal form among the choices?",
+      "prompt": "Assume the candidate keys for the following relation are `{ID}` and `{StudentID, CourseCode}`, and `{CourseCode} → {CourseName}`. What is the highest normal form among the choices?",
       "contexts": [
         {
           "label": "Question data and SQL",
@@ -2689,7 +2322,7 @@
       "correctAnswers": [
         "B"
       ],
-      "explanation": "With an atomic schema and a single-attribute candidate key, there is no non-prime partial dependency. Department and manager descriptions depend transitively on EmployeeID, violating 3NF.",
+      "explanation": "This relation is in second normal form. DepartmentName depends on DepartmentID, and ManagerName depends on ManagerID, creating transitive dependencies on EmployeeID that violate third normal form. Wikipedia Reference: https://en.wikipedia.org/wiki/Second_normal_form",
       "source": "Normal Forms-2NF Identify-B-Pic-id88.txt"
     },
     {
@@ -2698,7 +2331,7 @@
       "category": "Normal Forms",
       "topic": "2NF Identify Wiki Example",
       "dialect": "Relational theory",
-      "prompt": "Assume `(Tournament, Year)` is the candidate key and `Winner → WinnerDOB`. What is the highest listed normal form?",
+      "prompt": "Assume `{Tournament, Year}` is the candidate key and `{Winner} → {WinnerDOB}`. What is the highest listed normal form?",
       "contexts": [
         {
           "label": "Question data and SQL",
@@ -2771,45 +2404,6 @@
       "source": "Normal Forms-2NF Identify-B-Pic-id90.txt"
     },
     {
-      "id": "sql-091",
-      "legacyId": 91,
-      "category": "Normal Forms",
-      "topic": "3NF Identify Wiki Example",
-      "dialect": "Relational theory",
-      "prompt": "Under the candidate keys and dependency below, why can the booking schema satisfy 3NF but fail BCNF?",
-      "contexts": [
-        {
-          "label": "Given information",
-          "text": "Assume all attributes have atomic domains and the following are all relevant constraints.\n\nCandidate keys:\n(Court, StartTime)\n(Court, EndTime)\n(RateType, StartTime)\n(RateType, EndTime)\n\nEach rate type applies to one court: RateType → Court.\nA court can have multiple rate types; RateType alone is not a superkey.",
-          "language": "text"
-        }
-      ],
-      "tables": [],
-      "choices": [
-        {
-          "id": "A",
-          "text": "The determinant is not a superkey, but the dependent Court attribute is prime"
-        },
-        {
-          "id": "B",
-          "text": "Every dependency chain violates 3NF"
-        },
-        {
-          "id": "C",
-          "text": "A table with any composite key must fail BCNF"
-        },
-        {
-          "id": "D",
-          "text": "3NF and BCNF have identical definitions"
-        }
-      ],
-      "correctAnswers": [
-        "A"
-      ],
-      "explanation": "RateType → Court is nontrivial and RateType is not a superkey, so BCNF fails. Court is prime because it belongs to candidate keys, so this dependency can still satisfy the 3NF prime-attribute exception. The stated constraints, rather than accidental uniqueness in sample rows, determine the classification.",
-      "source": "Normal Forms-3NF Identify Wiki Example-C-Pic-id91.txt"
-    },
-    {
       "id": "sql-092",
       "legacyId": 92,
       "category": "Normal Forms",
@@ -2854,7 +2448,7 @@
       "category": "Normal Forms",
       "topic": "4NF Define",
       "dialect": "Relational theory",
-      "prompt": "Which normal form requires every determinant of a nontrivial multivalued dependency to be a superkey?",
+      "prompt": "Which normal form is defined by requiring the determinant of every nontrivial multivalued dependency to be a superkey?",
       "contexts": [],
       "tables": [],
       "choices": [
@@ -2911,7 +2505,7 @@
       "correctAnswers": [
         "D"
       ],
-      "explanation": "Fifth normal form concerns join dependencies: every nontrivial join dependency must be implied by candidate keys. It addresses redundancy that can remain after the lower normal forms.",
+      "explanation": "Fifth normal form concerns join dependencies: every nontrivial join dependency must be implied by candidate keys. It addresses redundancy that can remain after the lower normal forms. Wikipedia Reference: https://en.wikipedia.org/wiki/Fifth_normal_form",
       "source": "Normal Forms-5NF Define-D-NoPic-id94.txt"
     },
     {
@@ -2934,11 +2528,11 @@
         },
         {
           "id": "C",
-          "text": "Deadlock detection"
+          "text": "Partitioning"
         },
         {
           "id": "D",
-          "text": "Data masking"
+          "text": "Aggregation"
         }
       ],
       "correctAnswers": [
@@ -2953,7 +2547,7 @@
       "category": "Normal Forms",
       "topic": "Functional Dependencies Normal Forms",
       "dialect": "Relational theory",
-      "prompt": "Which listed normal forms impose additional requirements based on functional dependencies?",
+      "prompt": "Which normal forms define restrictions on functional dependencies? Select all that apply.",
       "contexts": [],
       "tables": [],
       "choices": [
@@ -2988,7 +2582,7 @@
       "category": "Normal Forms",
       "topic": "Insert Anomaly",
       "dialect": "SQL concepts",
-      "prompt": "An EmployeeProject table requires an assigned project before a new employee can be recorded. What anomaly does this illustrate?",
+      "prompt": "A table stores employee details alongside project assignments. Its design prevents adding a new employee until that employee has been assigned to a project. Which anomaly does this illustrate?",
       "contexts": [],
       "tables": [],
       "choices": [
@@ -3027,19 +2621,19 @@
       "choices": [
         {
           "id": "A",
-          "text": "Organizing relation schemas using dependencies to reduce avoidable redundancy and anomalies"
+          "text": "Organizing relations based on dependencies to reduce redundancy and modification anomalies"
         },
         {
           "id": "B",
-          "text": "Adding arbitrary duplicates to every table"
+          "text": "Combining related tables to reduce joins and simplify data retrieval"
         },
         {
           "id": "C",
-          "text": "Replacing constraints with application comments"
+          "text": "Dividing a table into smaller partitions while preserving its logical structure"
         },
         {
           "id": "D",
-          "text": "Sorting every row by its physical page number"
+          "text": "Converting data values to consistent formats, units, and naming conventions"
         }
       ],
       "correctAnswers": [
@@ -3093,7 +2687,7 @@
       "category": "NULL",
       "topic": "Bit Datatype",
       "dialect": "SQL Server",
-      "prompt": "In SQL Server, can a nullable `bit` column store only 0 and 1?",
+      "prompt": "True or false: In SQL Server, a nullable `bit` column cannot contain `NULL`.",
       "contexts": [],
       "tables": [],
       "choices": [
@@ -3109,7 +2703,7 @@
       "correctAnswers": [
         "B"
       ],
-      "explanation": "False. A nullable `bit` column can store 0, 1, or `NULL`. A `NOT NULL` bit column stores only 0 or 1.",
+      "explanation": "A nullable `bit` column permits 0, 1, or `NULL`. A `NOT NULL` bit column permits only 0 or 1.",
       "source": "NULL-Bit Datatype-False-NoPic-id100.txt"
     },
     {
@@ -3442,7 +3036,7 @@
         },
         {
           "id": "D",
-          "text": "Two rows"
+          "text": "This statement will return an error"
         }
       ],
       "correctAnswers": [
@@ -3734,15 +3328,15 @@
         },
         {
           "id": "B",
-          "text": "A row-level foreign key"
+          "text": "Clustered rowstore index"
         },
         {
           "id": "C",
-          "text": "A savepoint"
+          "text": "Nonclustered rowstore index"
         },
         {
           "id": "D",
-          "text": "A collation"
+          "text": "Full-text index"
         }
       ],
       "correctAnswers": [
@@ -3767,15 +3361,15 @@
         },
         {
           "id": "B",
-          "text": "Heap with no indexes"
+          "text": "Clustered rowstore index"
         },
         {
           "id": "C",
-          "text": "A transaction log backup"
+          "text": "Clustered columnstore index"
         },
         {
           "id": "D",
-          "text": "A default constraint"
+          "text": "Full-text index"
         }
       ],
       "correctAnswers": [
@@ -3790,31 +3384,31 @@
       "category": "Optimization",
       "topic": "Index Rebuild vs Reorganize",
       "dialect": "SQL Server",
-      "prompt": "Which operation recreates an index, and which reorganizes its existing leaf-level structure?",
+      "prompt": "For SQL Server rowstore indexes, how do `REBUILD` and `REORGANIZE` differ?",
       "contexts": [],
       "tables": [],
       "choices": [
         {
           "id": "A",
-          "text": "REBUILD recreates; REORGANIZE reorganizes the existing leaf structure"
+          "text": "REBUILD recreates the index; REORGANIZE reorders and compacts its existing leaf pages"
         },
         {
           "id": "B",
-          "text": "REORGANIZE recreates; REBUILD changes only column names"
+          "text": "REORGANIZE recreates the index; REBUILD reorders only its existing leaf pages"
         },
         {
           "id": "C",
-          "text": "Both operations merely rename the index"
+          "text": "Both recreate the entire index, but REORGANIZE always runs offline"
         },
         {
           "id": "D",
-          "text": "Neither operation can change an index's storage organization"
+          "text": "REBUILD changes the index definition; REORGANIZE updates only its statistics"
         }
       ],
       "correctAnswers": [
         "A"
       ],
-      "explanation": "A rebuild recreates the index structure. A rowstore reorganize incrementally reorders and compacts leaf pages. The appropriate operation depends on measured benefit, page density, workload, and available resources.",
+      "explanation": "`REBUILD` recreates the index structure. `REORGANIZE` incrementally reorders and compacts the existing leaf pages.",
       "source": "Optimization-Index Rebuild vs Reorganize-A-NoPic-id119.txt"
     },
     {
@@ -3872,15 +3466,15 @@
         },
         {
           "id": "B",
-          "text": "Durability"
+          "text": "Concurrency"
         },
         {
           "id": "C",
-          "text": "Referential integrity"
+          "text": "Asynchronous execution"
         },
         {
           "id": "D",
-          "text": "Denormalization"
+          "text": "Sequential execution"
         }
       ],
       "correctAnswers": [
@@ -3895,7 +3489,7 @@
       "category": "Optimization",
       "topic": "Query Parsing",
       "dialect": "SQL concepts",
-      "prompt": "Which task belongs to query optimization rather than syntactic parsing?",
+      "prompt": "Which task is performed during query optimization?",
       "contexts": [],
       "tables": [],
       "choices": [
@@ -3997,15 +3591,15 @@
         },
         {
           "id": "B",
-          "text": "Replication"
+          "text": "Character encoding"
         },
         {
           "id": "C",
-          "text": "Partitioning"
+          "text": "Data type"
         },
         {
           "id": "D",
-          "text": "A transaction savepoint"
+          "text": "Sort direction"
         }
       ],
       "correctAnswers": [
@@ -4066,19 +3660,19 @@
       "choices": [
         {
           "id": "A",
-          "text": "A DBMS that manages data represented as relations"
+          "text": "Represents data as relations consisting of tuples and attributes"
         },
         {
           "id": "B",
-          "text": "A DBMS based on the relational model"
+          "text": "Supports relational operations to retrieve and manipulate data"
         },
         {
           "id": "C",
-          "text": "A model that requires a tree of parent pointers for all access"
+          "text": "Organizes records into a hierarchy in which each child has one parent"
         },
         {
           "id": "D",
-          "text": "A DBMS that can store only one table"
+          "text": "Requires applications to navigate stored links between records"
         }
       ],
       "correctAnswers": [
@@ -4138,15 +3732,15 @@
         },
         {
           "id": "B",
-          "text": "Tuple"
+          "text": "Allocation unit"
         },
         {
           "id": "C",
-          "text": "Schema"
+          "text": "Partition"
         },
         {
           "id": "D",
-          "text": "Savepoint"
+          "text": "Filegroup"
         }
       ],
       "correctAnswers": [
@@ -4167,19 +3761,19 @@
       "choices": [
         {
           "id": "A",
-          "text": "A comparatively simple file-based database format without relational constraint mechanisms"
+          "text": "A database that stores records in a simple file format without built-in relational constraints"
         },
         {
           "id": "B",
-          "text": "A database that must be entirely without fields or records"
+          "text": "A database that organizes records into parent–child hierarchies"
         },
         {
           "id": "C",
-          "text": "A database that must run across thousands of machines"
+          "text": "A database that stores entities as nodes and relationships as edges"
         },
         {
           "id": "D",
-          "text": "A graph database with enforced relationships"
+          "text": "A database that organizes data into related tables with enforced key constraints"
         }
       ],
       "correctAnswers": [
@@ -4225,19 +3819,19 @@
       "choices": [
         {
           "id": "A",
-          "text": "A data manipulation language"
+          "text": "Data manipulation language (DML)"
         },
         {
           "id": "B",
-          "text": "A disk defragmenter"
+          "text": "Data definition language (DDL)"
         },
         {
           "id": "C",
-          "text": "An image editor"
+          "text": "Data control language (DCL)"
         },
         {
           "id": "D",
-          "text": "A package manager"
+          "text": "Transaction control language (TCL)"
         }
       ],
       "correctAnswers": [
@@ -4262,11 +3856,11 @@
         },
         {
           "id": "B",
-          "text": "A single tuple in every possible storage engine"
+          "text": "A single tuple"
         },
         {
           "id": "C",
-          "text": "An entire database file"
+          "text": "The master data file and log data file"
         },
         {
           "id": "D",
@@ -4278,31 +3872,6 @@
       ],
       "explanation": "A SQL Server data page is 8 KB. Pages hold rows or other storage structures and are managed in the buffer pool.",
       "source": "RDBMS-Page Smallest Unit-D-NoPic-id133.txt"
-    },
-    {
-      "id": "sql-134",
-      "legacyId": 134,
-      "category": "RDBMS",
-      "topic": "Pages Index and System",
-      "dialect": "SQL Server",
-      "prompt": "Do index traversal structures and allocation/catalog structures help SQL Server locate and describe stored data?",
-      "contexts": [],
-      "tables": [],
-      "choices": [
-        {
-          "id": "A",
-          "text": "Yes, index traversal structures and allocation/catalog structures serve those purposes"
-        },
-        {
-          "id": "B",
-          "text": "No, all locations and definitions are maintained only in application comments"
-        }
-      ],
-      "correctAnswers": [
-        "A"
-      ],
-      "explanation": "Nonleaf rowstore index pages guide traversal; allocation structures track storage usage; system catalogs describe objects and their properties. Clustered rowstore leaf pages contain the table data itself, so not every index page is just a collection of pointers.",
-      "source": "RDBMS-Pages Index and System-True-NoPic-id134.txt"
     },
     {
       "id": "sql-135",
@@ -4377,75 +3946,38 @@
       "source": "Referential Integrity-DDL Will It Compile-True-Pic-id136.txt"
     },
     {
-      "id": "sql-137",
-      "legacyId": 137,
-      "category": "Referential Integrity",
-      "topic": "Foreign Key Identity",
-      "dialect": "SQL Server",
-      "prompt": "Which is the intended foreign-key relationship between these tables?",
-      "contexts": [
-        {
-          "label": "Question data and SQL",
-          "text": "Employees\n+-------------+---------------+------------+---------------+\n| Employee ID | Employee Name | Birth Date | Department ID |\n+-------------+---------------+------------+---------------+\n| 1           | John Smith    | 1985-07-15 | 026           |\n| 2           | Jane Doe      | 1990-12-03 | 098           |\n| 3           | Mark Johnson  | 1988-05-20 | 054           |\n| 4           | Sarah Wilson  | 1992-09-10 | 022           |\n+-------------+---------------+------------+---------------+\n\nDepartments\n+---------------+-----------------+\n| Department ID | Department Name |\n+---------------+-----------------+\n| 026           | Sales           |\n| 098           | HR              |\n| 054           | IT              |\n| 022           | Marketing       |\n+---------------+-----------------+",
-          "language": "text"
-        }
-      ],
-      "tables": [],
-      "choices": [
-        {
-          "id": "A",
-          "text": "Employees.DepartmentID → Departments.DepartmentID"
-        },
-        {
-          "id": "B",
-          "text": "Employees.EmployeeID → Departments.EmployeeID"
-        },
-        {
-          "id": "C",
-          "text": "Departments.DepartmentID → Employees.EmployeeName"
-        },
-        {
-          "id": "D",
-          "text": "Employees.EmployeeName → Departments.DepartmentName"
-        }
-      ],
-      "correctAnswers": [
-        "A"
-      ],
-      "explanation": "Employees.DepartmentID is the intended reference to Departments.DepartmentID. Each non-null child value must match an eligible parent key when the foreign key is enforced. Matching-looking sample values do not by themselves create a foreign-key constraint.",
-      "source": "Referential Integrity-Foreign Key Identity-A-Pic-id137.txt"
-    },
-    {
       "id": "sql-138",
       "legacyId": 138,
       "category": "Referential Integrity",
       "topic": "Foreign Key Maps",
       "dialect": "SQL Server",
-      "prompt": "In SQL Server, what uniqueness requirement must the referenced columns of a foreign key satisfy?",
+      "prompt": "In SQL Server, which can support the referenced columns of a foreign key? Select all that apply.",
       "contexts": [],
       "tables": [],
       "choices": [
         {
           "id": "A",
-          "text": "An eligible primary key, unique constraint, or unique index"
+          "text": "A primary key"
         },
         {
           "id": "B",
-          "text": "Any nonunique index"
+          "text": "A unique constraint"
         },
         {
           "id": "C",
-          "text": "A column with no uniqueness requirement"
+          "text": "An eligible unique index"
         },
         {
           "id": "D",
-          "text": "Only a clustered primary key with one column"
+          "text": "A nonunique index"
         }
       ],
       "correctAnswers": [
-        "A"
+        "A",
+        "B",
+        "C"
       ],
-      "explanation": "The referenced columns must be supported by an eligible primary key, unique constraint, or unique index. They can be in another table or the same table.",
+      "explanation": "The referenced columns must be unique, supported by a primary key, unique constraint, or eligible unique index. A nonunique index does not satisfy this requirement.",
       "source": "Referential Integrity-Foreign Key Maps-A-NoPic-id138.txt"
     },
     {
@@ -4454,7 +3986,7 @@
       "category": "Referential Integrity",
       "topic": "Null Insert",
       "dialect": "SQL Server",
-      "prompt": "Assume the displayed data is already loaded and the tables have the shown constraints. Will the final INSERT succeed?",
+      "prompt": "Will the following insert succeed, assuming StudentID 4 does not already exist and DepartmentID is a nullable foreign key?",
       "contexts": [
         {
           "label": "SQL",
@@ -4513,25 +4045,25 @@
       "choices": [
         {
           "id": "A",
-          "text": "Yes, the nullable child DepartmentID can be NULL"
+          "text": "Yes, a nullable foreign key can contain NULL without a matching parent row"
         },
         {
           "id": "B",
-          "text": "No, every foreign key is necessarily NOT NULL"
+          "text": "No, the parent table must contain a row whose DepartmentID is NULL"
         },
         {
           "id": "C",
-          "text": "No, every INSERT must list column names to be valid"
+          "text": "No, declaring a foreign key automatically makes the column NOT NULL"
         },
         {
           "id": "D",
-          "text": "No, StudentID 4 duplicates StudentID 1"
+          "text": "Yes, SQL Server replaces NULL with an existing DepartmentID"
         }
       ],
       "correctAnswers": [
         "A"
       ],
-      "explanation": "Yes. DepartmentID is nullable, and a null child foreign-key value does not require a matching department. StudentID 4 is new, so no primary-key conflict occurs.",
+      "explanation": "A nullable foreign key can contain `NULL`; it does not require a matching parent row. StudentID 4 is new, so it does not violate the primary key.",
       "source": "Referential Integrity-Null Insert-D-Pic-id139.txt"
     },
     {
@@ -4546,7 +4078,7 @@
       "choices": [
         {
           "id": "A",
-          "text": "Delete matching child rows when their referenced parent is deleted"
+          "text": "Delete the child rows that reference the deleted parent"
         },
         {
           "id": "B",
@@ -4554,11 +4086,11 @@
         },
         {
           "id": "C",
-          "text": "Disable every foreign key in the database"
+          "text": "Set the referencing foreign-key values in child rows to NULL"
         },
         {
           "id": "D",
-          "text": "Change all child keys to random values"
+          "text": "Reject the parent deletion if any child rows reference it"
         }
       ],
       "correctAnswers": [
@@ -4631,7 +4163,7 @@
       "category": "Referential Integrity",
       "topic": "Self Referencing",
       "dialect": "SQL Server",
-      "prompt": "Assuming Employees does not already exist, is this self-referencing foreign key valid?",
+      "prompt": "Is this self-referencing foreign key valid?",
       "contexts": [
         {
           "label": "Question data and SQL",
@@ -4648,14 +4180,6 @@
         {
           "id": "B",
           "text": "No, self-referencing foreign keys are forbidden"
-        },
-        {
-          "id": "C",
-          "text": "No, every manager must be in a different database"
-        },
-        {
-          "id": "D",
-          "text": "No, a foreign key can reference only a view"
         }
       ],
       "correctAnswers": [
@@ -4680,7 +4204,7 @@
         },
         {
           "id": "B",
-          "text": "Attribute names must be unique across the whole database"
+          "text": "Attribute names must be unique across the schema"
         },
         {
           "id": "C",
@@ -4714,14 +4238,6 @@
         {
           "id": "B",
           "text": "Degree increases by one; cardinality stays the same"
-        },
-        {
-          "id": "C",
-          "text": "Both always increase"
-        },
-        {
-          "id": "D",
-          "text": "Both always stay unchanged"
         }
       ],
       "correctAnswers": [
@@ -4742,19 +4258,19 @@
       "choices": [
         {
           "id": "A",
-          "text": "A system claiming to be relational must manage data through its relational capabilities"
+          "text": "A system claiming to be relational must manage data entirely through its relational capabilities"
         },
         {
           "id": "B",
-          "text": "An RDBMS must provide a particular graphical editor"
+          "text": "All information must be represented as values in tables"
         },
         {
           "id": "C",
-          "text": "All relations must contain exactly twelve columns"
+          "text": "Applications must remain unaffected by changes to physical storage"
         },
         {
           "id": "D",
-          "text": "Every RDBMS must use the same disk format"
+          "text": "Integrity constraints must be defined in the database rather than solely in applications"
         }
       ],
       "correctAnswers": [
@@ -4858,19 +4374,19 @@
       "choices": [
         {
           "id": "A",
-          "text": "Metadata describing data definitions, meaning, and rules"
+          "text": "A collection of metadata describing data elements, their meanings, types, and rules"
         },
         {
           "id": "B",
-          "text": "Only sample data for testing"
+          "text": "A collection of historical data organized for reporting and analysis"
         },
         {
           "id": "C",
-          "text": "Only the rows deleted yesterday"
+          "text": "A record of changes made to data during transaction processing"
         },
         {
           "id": "D",
-          "text": "A list of network passwords"
+          "text": "A diagram showing entities, attributes, and relationships"
         }
       ],
       "correctAnswers": [
@@ -4994,15 +4510,15 @@
         },
         {
           "id": "B",
-          "text": "Disk-page fragmentation"
+          "text": "Multivalued dependencies"
         },
         {
           "id": "C",
-          "text": "Transaction wait graphs"
+          "text": "Join dependencies"
         },
         {
           "id": "D",
-          "text": "Collation sensitivity rules"
+          "text": "Inclusion dependencies"
         }
       ],
       "correctAnswers": [
@@ -5039,7 +4555,7 @@
         },
         {
           "id": "E",
-          "text": "Image compression"
+          "text": "Differential calculus"
         }
       ],
       "correctAnswers": [
@@ -5063,19 +4579,19 @@
       "choices": [
         {
           "id": "A",
-          "text": "Metadata"
+          "text": "Metadata describing database objects and their definitions"
         },
         {
           "id": "B",
-          "text": "Only customer transaction rows"
+          "text": "Business data such as customer orders and payments"
         },
         {
           "id": "C",
-          "text": "Only SQL execution logs"
+          "text": "Transaction log records used for database recovery"
         },
         {
           "id": "D",
-          "text": "Only backup contents"
+          "text": "Cached execution plans used to process queries"
         }
       ],
       "correctAnswers": [
@@ -5096,19 +4612,19 @@
       "choices": [
         {
           "id": "A",
-          "text": "Presenting data through relations"
+          "text": "Representing data as relations of tuples and attributes"
         },
         {
           "id": "B",
-          "text": "Providing relational operations on that data"
+          "text": "Manipulating data through operations that produce relations"
         },
         {
           "id": "C",
-          "text": "Requiring a graphical user interface"
+          "text": "Organizing all records into a single parent–child hierarchy"
         },
         {
           "id": "D",
-          "text": "Exposing physical record addresses to every query"
+          "text": "Requiring queries to navigate predefined links between records"
         }
       ],
       "correctAnswers": [
@@ -5138,11 +4654,11 @@
         },
         {
           "id": "C",
-          "text": "Database password, operating system, and CPU count"
+          "text": "Database name, schema name, and relation name"
         },
         {
           "id": "D",
-          "text": "Only a row number in the current display"
+          "text": "Relation name, row position, and column position"
         }
       ],
       "correctAnswers": [
@@ -5208,7 +4724,7 @@
         },
         {
           "id": "D",
-          "text": "It is the sequel to the Python language"
+          "text": "It is the sequel to the BASIC language"
         }
       ],
       "correctAnswers": [
@@ -5279,7 +4795,7 @@
         },
         {
           "id": "D",
-          "text": "Stored Query Listing"
+          "text": "Scarcely Qualifies as a Language"
         }
       ],
       "correctAnswers": [
@@ -5355,39 +4871,6 @@
       "source": "Relational Model-Tuple Identification-D-NoPic-id163.txt"
     },
     {
-      "id": "sql-164",
-      "legacyId": 164,
-      "category": "Routines",
-      "topic": "Define",
-      "dialect": "IBM Db2",
-      "prompt": "In IBM Db2 terminology, what distinguishes an SQL routine from an external routine?",
-      "contexts": [],
-      "tables": [],
-      "choices": [
-        {
-          "id": "A",
-          "text": "Its routine body is implemented using SQL and SQL procedural constructs"
-        },
-        {
-          "id": "B",
-          "text": "It is implemented only in an external language"
-        },
-        {
-          "id": "C",
-          "text": "It must be a trigger and can never be a function"
-        },
-        {
-          "id": "D",
-          "text": "It must contain no SQL statements"
-        }
-      ],
-      "correctAnswers": [
-        "A"
-      ],
-      "explanation": "An SQL routine implements its body using SQL and SQL procedural language constructs. An external routine implements its body using an external programming language.",
-      "source": "Routines-Define-B-NoPic-id164.txt"
-    },
-    {
       "id": "sql-165",
       "legacyId": 165,
       "category": "Routines",
@@ -5461,15 +4944,15 @@
         },
         {
           "id": "B",
-          "text": "Always aggregate"
+          "text": "Nondeterministic"
         },
         {
           "id": "C",
-          "text": "Always recursive"
+          "text": "Recursive"
         },
         {
           "id": "D",
-          "text": "Always random"
+          "text": "Aggregate"
         }
       ],
       "correctAnswers": [
@@ -5496,19 +4979,19 @@
       "choices": [
         {
           "id": "A",
-          "text": "@vMyInteger is a formal parameter"
+          "text": "@vMyInteger is a formal parameter declared in the function definition"
         },
         {
           "id": "B",
-          "text": "100 is an argument"
+          "text": "100 is an argument supplied when the function is called"
         },
         {
           "id": "C",
-          "text": "100 is a global variable"
+          "text": "@vMyInteger is a local variable declared inside the function body"
         },
         {
           "id": "D",
-          "text": "The CREATE statement defines a stored procedure"
+          "text": "DoubledValue is an output parameter of the function"
         }
       ],
       "correctAnswers": [
@@ -5538,7 +5021,7 @@
         },
         {
           "id": "C",
-          "text": "COUNT(expression)"
+          "text": "COUNT"
         },
         {
           "id": "D",
@@ -5558,109 +5041,37 @@
       "source": "Routines-Functions and Data Types-B,C,E-NoPic-id169.txt"
     },
     {
-      "id": "sql-170",
-      "legacyId": 170,
-      "category": "Routines",
-      "topic": "In Out InOut MySQL",
-      "dialect": "MySQL",
-      "prompt": "What does the FINAL SELECT @p1, @p2, @p3 return after this MySQL procedure call?",
-      "contexts": [
-        {
-          "label": "Question data and SQL",
-          "text": "DELIMITER //\nCREATE PROCEDURE MyStoredProcedure (IN p1 INT, OUT p2 INT, INOUT p3 INT)\nBEGIN\n  SELECT p1, p2, p3;\n  SET p1 = 1, p2 = 2, p3 = 3;\nEND //\nDELIMITER ;\n\nSET @p1 = 10, @p2 = 20, @p3 = 30;\nCALL MyStoredProcedure(10, @p2, @p3);\nSELECT @p1, @p2, @p3;",
-          "language": "text"
-        }
-      ],
-      "tables": [],
-      "choices": [
-        {
-          "id": "A",
-          "text": "10, 2, 3"
-        },
-        {
-          "id": "B",
-          "text": "1, 2, 3"
-        },
-        {
-          "id": "C",
-          "text": "10, 20, 30"
-        },
-        {
-          "id": "D",
-          "text": "1, 20, 30"
-        }
-      ],
-      "correctAnswers": [
-        "A"
-      ],
-      "explanation": "It returns `10, 2, 3`. Local p1 is assigned 1 inside the procedure, but changes to an IN parameter are not copied back. OUT p2 and INOUT p3 copy their final values to @p2 and @p3.",
-      "source": "Routines-In Out InOut MySQL-A-Pic-id170.txt"
-    },
-    {
       "id": "sql-171",
       "legacyId": 171,
       "category": "Routines",
       "topic": "Parameter Default",
-      "dialect": "MySQL",
-      "prompt": "In MySQL, what parameter mode is used when no mode is specified?",
-      "contexts": [],
-      "tables": [],
-      "choices": [
-        {
-          "id": "A",
-          "text": "IN"
-        },
-        {
-          "id": "B",
-          "text": "OUT"
-        },
-        {
-          "id": "C",
-          "text": "INOUT"
-        },
-        {
-          "id": "D",
-          "text": "RETURN"
-        }
-      ],
-      "correctAnswers": [
-        "A"
-      ],
-      "explanation": "The default is IN. The routine receives an input value; assigning a new local value does not copy that assignment back to the caller.",
-      "source": "Routines-Parameter Default-C-NoPic-id171.txt"
-    },
-    {
-      "id": "sql-172",
-      "legacyId": 172,
-      "category": "Routines",
-      "topic": "Parameter Passing Tables",
       "dialect": "SQL Server",
-      "prompt": "In SQL Server, does passing a table name as a string automatically substitute that table into a query?",
+      "prompt": "In SQL Server, how does a stored procedure parameter behave when it is declared without the OUTPUT keyword?",
       "contexts": [],
       "tables": [],
       "choices": [
         {
           "id": "A",
-          "text": "No, a scalar string value is not automatic identifier substitution"
+          "text": "Input only"
         },
         {
           "id": "B",
-          "text": "Yes, every string parameter automatically becomes a table reference"
+          "text": "Output only"
         },
         {
           "id": "C",
-          "text": "Yes, if its variable name begins with @"
+          "text": "Input and output"
         },
         {
           "id": "D",
-          "text": "No, because strings cannot be procedure parameters"
+          "text": "A procedure return code"
         }
       ],
       "correctAnswers": [
         "A"
       ],
-      "explanation": "No. A scalar string parameter is a value, not an identifier substitution. Pass rows through a properly typed table-valued parameter, or use carefully constructed dynamic SQL when an identifier must vary.",
-      "source": "Routines-Parameter Passing Tables-D-NoPic-id172.txt"
+      "explanation": "The default is an input parameter. Assigning it a new value inside the procedure does not copy that value back to the caller. To return a parameter value, OUTPUT must be specified in both the parameter declaration and the call.",
+      "source": "Routines-Parameter Default-C-NoPic-id171.txt"
     },
     {
       "id": "sql-173",
@@ -5702,32 +5113,32 @@
       "legacyId": 174,
       "category": "Routines",
       "topic": "Parameter Types",
-      "dialect": "MySQL",
-      "prompt": "Which parameter modes does MySQL support for stored procedures?",
+      "dialect": "SQL Server",
+      "prompt": "Which parameter types does SQL Server support for T-SQL stored procedures?",
       "contexts": [],
       "tables": [],
       "choices": [
         {
           "id": "A",
-          "text": "IN, OUT, and INOUT"
+          "text": "Input parameters and OUTPUT parameters"
         },
         {
           "id": "B",
-          "text": "Only IN"
+          "text": "Input parameters only"
         },
         {
           "id": "C",
-          "text": "Only OUT"
+          "text": "OUTPUT parameters only"
         },
         {
           "id": "D",
-          "text": "OPEN, FETCH, and CLOSE"
+          "text": "Parameters declared with IN, OUT, and INOUT keywords"
         }
       ],
       "correctAnswers": [
         "A"
       ],
-      "explanation": "MySQL supports IN, OUT, and INOUT. SQL Server uses input parameters and OUTPUT parameters; an OUTPUT parameter can both receive and return a value.",
+      "explanation": "SQL Server supports input parameters and parameters declared with `OUTPUT`. An `OUTPUT` parameter can receive an initial value and return a value to the caller. T-SQL does not use `IN`, `OUT`, or `INOUT` keywords to declare parameter modes.",
       "source": "Routines-Parameter Types-A-NoPic-id174.txt"
     },
     {
@@ -5779,25 +5190,25 @@
       "choices": [
         {
           "id": "A",
-          "text": "No, plans can be cached and reused, with recompilation in some circumstances"
+          "text": "Plans can be cached and reused, with recompilation in some circumstances"
         },
         {
           "id": "B",
-          "text": "Yes, every procedure call necessarily recompiles all its statements"
+          "text": "Every procedure call recompiles all its statements"
         },
         {
           "id": "C",
-          "text": "No, because execution plans are permanently saved inside the procedure definition"
+          "text": "Execution plans are permanently saved inside the procedure definition"
         },
         {
           "id": "D",
-          "text": "Yes, even when a valid reusable plan exists and no recompile option applies"
+          "text": "Cached plans are reused only within the session that first executed the procedure"
         }
       ],
       "correctAnswers": [
         "A"
       ],
-      "explanation": "No. SQL Server can cache and reuse plans. Compilation often occurs on first execution, and statements can be recompiled after invalidation or under recompile options.",
+      "explanation": "SQL Server can cache and reuse plans. Compilation often occurs on first execution, and statements can be recompiled after invalidation or under recompile options.",
       "source": "Routines-Reexecuting-False-NoPic-id176.txt"
     },
     {
@@ -5839,17 +5250,17 @@
       "category": "Routines",
       "topic": "Return Statement",
       "dialect": "SQL Server",
-      "prompt": "In SQL Server, must every stored procedure explicitly contain a `RETURN` statement?",
+      "prompt": "True or false: In SQL Server, every stored procedure must explicitly contain a `RETURN` statement.",
       "contexts": [],
       "tables": [],
       "choices": [
         {
           "id": "A",
-          "text": "Yes"
+          "text": "True"
         },
         {
           "id": "B",
-          "text": "No"
+          "text": "False"
         }
       ],
       "correctAnswers": [
@@ -5876,19 +5287,143 @@
       "choices": [
         {
           "id": "A",
-          "text": "Allen: row numbers 1/2, rank 1, dense rank 1; Brea: 3, 3, 2"
+          "text": "Result: Allen: 1, 1, 1; Allen: 2, 1, 1; Brea: 3, 3, 2",
+          "tables": [
+            {
+              "caption": "Proposed result",
+              "columns": [
+                "Name",
+                "RowNumber",
+                "Rank",
+                "DenseRank"
+              ],
+              "rows": [
+                [
+                  "Allen",
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  "Allen",
+                  2,
+                  1,
+                  1
+                ],
+                [
+                  "Brea",
+                  3,
+                  3,
+                  2
+                ]
+              ]
+            }
+          ]
         },
         {
           "id": "B",
-          "text": "Allen: row numbers 1/2, rank 1, dense rank 1; Brea: 3, 2, 3"
+          "text": "Result: Allen: 1, 1, 1; Allen: 2, 1, 1; Brea: 3, 2, 3",
+          "tables": [
+            {
+              "caption": "Proposed result",
+              "columns": [
+                "Name",
+                "RowNumber",
+                "Rank",
+                "DenseRank"
+              ],
+              "rows": [
+                [
+                  "Allen",
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  "Allen",
+                  2,
+                  1,
+                  1
+                ],
+                [
+                  "Brea",
+                  3,
+                  2,
+                  3
+                ]
+              ]
+            }
+          ]
         },
         {
           "id": "C",
-          "text": "Every row has rank 1"
+          "text": "Result: Allen: 1, 1, 1; Allen: 2, 1, 1; Brea: 3, 1, 2",
+          "tables": [
+            {
+              "caption": "Proposed result",
+              "columns": [
+                "Name",
+                "RowNumber",
+                "Rank",
+                "DenseRank"
+              ],
+              "rows": [
+                [
+                  "Allen",
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  "Allen",
+                  2,
+                  1,
+                  1
+                ],
+                [
+                  "Brea",
+                  3,
+                  1,
+                  2
+                ]
+              ]
+            }
+          ]
         },
         {
           "id": "D",
-          "text": "The two Allen rows must receive the same ROW_NUMBER"
+          "text": "Result: Allen: 1, 1, 1; Allen: 1, 1, 1; Brea: 2, 3, 2",
+          "tables": [
+            {
+              "caption": "Proposed result",
+              "columns": [
+                "Name",
+                "RowNumber",
+                "Rank",
+                "DenseRank"
+              ],
+              "rows": [
+                [
+                  "Allen",
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  "Allen",
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  "Brea",
+                  2,
+                  3,
+                  2
+                ]
+              ]
+            }
+          ]
         }
       ],
       "correctAnswers": [
@@ -5903,31 +5438,31 @@
       "category": "Routines",
       "topic": "Stored Procedure Parse",
       "dialect": "SQL Server",
-      "prompt": "After editing a stored procedure's definition in a script, what must be executed to save the change in SQL Server?",
+      "prompt": "What do `ALTER PROCEDURE` and `CREATE OR ALTER PROCEDURE` do in SQL Server?",
       "contexts": [],
       "tables": [],
       "choices": [
         {
           "id": "A",
-          "text": "Execute ALTER PROCEDURE or CREATE OR ALTER PROCEDURE with the new definition"
+          "text": "Save a stored procedure definition in the database without executing its body"
         },
         {
           "id": "B",
-          "text": "Only save the script file on your computer"
+          "text": "Execute the stored procedure using its current definition"
         },
         {
           "id": "C",
-          "text": "Only invoke the old stored procedure"
+          "text": "Save the procedure script to a file on your computer"
         },
         {
           "id": "D",
-          "text": "Restart SQL Server without executing any definition statement"
+          "text": "Recompile the existing procedure without changing its definition"
         }
       ],
       "correctAnswers": [
         "A"
       ],
-      "explanation": "Execute the appropriate `ALTER PROCEDURE` or `CREATE OR ALTER PROCEDURE` definition. You need not invoke the procedure's body to save it; editing a local script alone does not change the database.",
+      "explanation": "`ALTER PROCEDURE` changes an existing stored procedure definition. `CREATE OR ALTER PROCEDURE` creates the procedure if it does not exist or changes it if it does. Neither statement executes the procedure’s body.",
       "source": "Routines-Stored Procedure Parse-False-NoPic-id180.txt"
     },
     {
@@ -5962,31 +5497,6 @@
       ],
       "explanation": "Triggers can enforce selected business rules or perform auditing in response to data changes. Creating an index for query access is a schema-design operation rather than a normal trigger purpose.",
       "source": "Routines-Trigger Use Cases-E-NoPic-id181.txt"
-    },
-    {
-      "id": "sql-182",
-      "legacyId": 182,
-      "category": "Routines",
-      "topic": "Trigger When Invoked",
-      "dialect": "SQL concepts",
-      "prompt": "Some DBMSs support BEFORE DML triggers, and SQL Server instead supports AFTER and INSTEAD OF DML triggers. True or false?",
-      "contexts": [],
-      "tables": [],
-      "choices": [
-        {
-          "id": "A",
-          "text": "True"
-        },
-        {
-          "id": "B",
-          "text": "False"
-        }
-      ],
-      "correctAnswers": [
-        "A"
-      ],
-      "explanation": "Oracle and MySQL provide BEFORE and AFTER DML triggers. SQL Server DML triggers use AFTER or INSTEAD OF. Always name the DBMS when discussing trigger timing; BEFORE and INSTEAD OF are different concepts.",
-      "source": "Routines-Trigger When Invoked-True-NoPic-id182.txt"
     },
     {
       "id": "sql-183",
@@ -6028,70 +5538,65 @@
       "source": "Syntax-Ascii Empty String-H-Pic-id183.txt"
     },
     {
-      "id": "sql-184",
-      "legacyId": 184,
-      "category": "Syntax",
-      "topic": "Bit Ternary logic",
-      "dialect": "SQL concepts",
-      "prompt": "Why can an ordinary SQL equality predicate evaluate to UNKNOWN?",
-      "contexts": [],
-      "tables": [],
-      "choices": [
-        {
-          "id": "A",
-          "text": "A comparison involving NULL can have an unknown truth value"
-        },
-        {
-          "id": "B",
-          "text": "Only columns declared as bit permit UNKNOWN in comparisons"
-        },
-        {
-          "id": "C",
-          "text": "Every comparison with an integer is always true or false even if the integer is NULL"
-        },
-        {
-          "id": "D",
-          "text": "UNKNOWN is simply another spelling of FALSE"
-        }
-      ],
-      "correctAnswers": [
-        "A"
-      ],
-      "explanation": "A comparison involving `NULL` can evaluate to UNKNOWN. SQL's three-valued predicate logic is not a feature exclusive to any one column data type.",
-      "source": "Syntax-Bit Ternary logic-C-NoPic-id184.txt"
-    },
-    {
       "id": "sql-185",
       "legacyId": 185,
       "category": "Syntax",
       "topic": "Case Set of Conditions",
       "dialect": "SQL concepts",
-      "prompt": "Which expression chooses a result using ordered `WHEN` conditions?",
-      "contexts": [],
+      "prompt": "Does the following query use a simple CASE expression or a searched CASE expression?",
+      "contexts": [
+        {
+          "label": "SQL",
+          "language": "sql",
+          "text": "SELECT EmployeeID,\n       CASE\n           WHEN Salary >= 100000 THEN 'High'\n           WHEN Salary >= 50000 THEN 'Medium'\n           ELSE 'Low'\n       END AS SalaryBand\nFROM Employees;"
+        }
+      ],
       "tables": [],
       "choices": [
         {
           "id": "A",
-          "text": "Searched CASE"
+          "text": "Simple CASE"
         },
         {
           "id": "B",
-          "text": "CREATE INDEX"
+          "text": "Searched CASE"
+        }
+      ],
+      "correctAnswers": [
+        "B"
+      ],
+      "explanation": "This is a searched `CASE` because each `WHEN` tests a Boolean condition. A simple `CASE` specifies an expression after `CASE` and compares it for equality with the values in its `WHEN` clauses.",
+      "source": "Syntax-Case Set of Conditions-A-NoPic-id185.txt"
+    },
+    {
+      "id": "sql-225",
+      "category": "Syntax",
+      "topic": "Simple CASE",
+      "dialect": "SQL concepts",
+      "prompt": "Does the following query use a simple CASE expression or a searched CASE expression?",
+      "contexts": [
+        {
+          "label": "SQL",
+          "language": "sql",
+          "text": "SELECT EmployeeID,\n       CASE DepartmentCode\n           WHEN 'S' THEN 'Sales'\n           WHEN 'F' THEN 'Finance'\n           WHEN 'H' THEN 'Human Resources'\n           ELSE 'Other'\n       END AS DepartmentName\nFROM Employees;"
+        }
+      ],
+      "tables": [],
+      "choices": [
+        {
+          "id": "A",
+          "text": "Simple CASE"
         },
         {
-          "id": "C",
-          "text": "DROP TABLE"
-        },
-        {
-          "id": "D",
-          "text": "COMMIT"
+          "id": "B",
+          "text": "Searched CASE"
         }
       ],
       "correctAnswers": [
         "A"
       ],
-      "explanation": "A searched `CASE` returns the result associated with the first condition that is true. If none is true, it returns ELSE, or NULL when ELSE is omitted.",
-      "source": "Syntax-Case Set of Conditions-A-NoPic-id185.txt"
+      "explanation": "This is a simple `CASE` because the expression `DepartmentCode` follows `CASE` and is compared for equality with each `WHEN` value. A searched `CASE` instead tests a Boolean condition in each `WHEN` clause.",
+      "legacyId": 225
     },
     {
       "id": "sql-186",
@@ -6125,39 +5630,6 @@
       ],
       "explanation": "A simple CASE compares one input expression with WHEN expressions. A searched CASE evaluates Boolean conditions. Both can include ELSE.",
       "source": "Syntax-Case Simple vs Searched-A-NoPic-id186.txt"
-    },
-    {
-      "id": "sql-187",
-      "legacyId": 187,
-      "category": "Syntax",
-      "topic": "Create Schema",
-      "dialect": "SQL concepts",
-      "prompt": "Which statement creates a schema as a namespace for database objects?",
-      "contexts": [],
-      "tables": [],
-      "choices": [
-        {
-          "id": "A",
-          "text": "CREATE SCHEMA"
-        },
-        {
-          "id": "B",
-          "text": "CREATE INDEX"
-        },
-        {
-          "id": "C",
-          "text": "CREATE DOMAIN"
-        },
-        {
-          "id": "D",
-          "text": "CREATE ENTITY"
-        }
-      ],
-      "correctAnswers": [
-        "A"
-      ],
-      "explanation": "`CREATE SCHEMA` defines a schema that can contain or name objects such as tables and views, according to the DBMS.",
-      "source": "Syntax-Create Schema-C-NoPic-id187.txt"
     },
     {
       "id": "sql-188",
@@ -6231,7 +5703,7 @@
       "category": "Syntax",
       "topic": "Delete vs Truncate",
       "dialect": "SQL Server",
-      "prompt": "In SQL Server, is DELETE always instantaneous because it performs minimal logging?",
+      "prompt": "In SQL Server, `DELETE` is always instantaneous because it performs minimal logging.",
       "contexts": [],
       "tables": [],
       "choices": [
@@ -6295,7 +5767,7 @@
         },
         {
           "id": "C",
-          "text": "Data formatting language"
+          "text": "Data definition language"
         },
         {
           "id": "D",
@@ -6314,25 +5786,25 @@
       "category": "Syntax",
       "topic": "Empty Set Define",
       "dialect": "SQL concepts",
-      "prompt": "What does an empty SQL query result contain?",
+      "prompt": "What is an empty result set?",
       "contexts": [],
       "tables": [],
       "choices": [
         {
           "id": "A",
-          "text": "Zero rows with result-column metadata"
+          "text": "A query result containing no rows but retaining its column definitions"
         },
         {
           "id": "B",
-          "text": "One row of NULL values"
+          "text": "A query result containing one row with NULL in every column"
         },
         {
           "id": "C",
-          "text": "One row containing an empty string"
+          "text": "A query result containing only blank strings"
         },
         {
           "id": "D",
-          "text": "No rows and necessarily no column metadata"
+          "text": "A query that produces no result because execution failed"
         }
       ],
       "correctAnswers": [
@@ -6347,31 +5819,32 @@
       "category": "Syntax",
       "topic": "Empty String vs Null",
       "dialect": "SQL Server",
-      "prompt": "In SQL Server, how does an empty string differ from NULL?",
+      "prompt": "In SQL Server, which statements about empty strings and `NULL` are true? Select all that apply.",
       "contexts": [],
       "tables": [],
       "choices": [
         {
           "id": "A",
-          "text": "An empty string is a known zero-character value; NULL marks missing, unknown, or inapplicable data"
+          "text": "An empty string is a known string value containing zero characters"
         },
         {
           "id": "B",
-          "text": "They are always interchangeable in SQL Server"
+          "text": "NULL can represent missing, unknown, or inapplicable data"
         },
         {
           "id": "C",
-          "text": "An empty string is the ASCII NUL character"
+          "text": "An empty string and NULL are interchangeable"
         },
         {
           "id": "D",
-          "text": "NULL is an empty result set"
+          "text": "ASCII(NULL) returns 0"
         }
       ],
       "correctAnswers": [
-        "A"
+        "A",
+        "B"
       ],
-      "explanation": "An empty string is a known string value of zero characters. NULL marks missing, unknown, or inapplicable data; it is not a zero-length string.",
+      "explanation": "An empty string is a zero-length string value, while `NULL` represents missing, unknown, or inapplicable data. `ASCII(NULL)` returns `NULL`, not 0.",
       "source": "Syntax-Empty String vs Null-A-NoPic-id194.txt"
     },
     {
@@ -6433,14 +5906,10 @@
         },
         {
           "id": "E",
-          "text": "Renaming database objects"
-        },
-        {
-          "id": "F",
           "text": "SELECT"
         },
         {
-          "id": "G",
+          "id": "F",
           "text": "DELETE"
         }
       ],
@@ -6448,83 +5917,10 @@
         "A",
         "B",
         "C",
-        "D",
-        "E"
+        "D"
       ],
-      "explanation": "CREATE, ALTER, DROP, TRUNCATE, and renaming objects are commonly treated as DDL operations, depending on the product's syntax and taxonomy.",
+      "explanation": "CREATE, ALTER, DROP, and TRUNCATE are commonly treated as DDL operations, depending on the product’s terminology. SELECT and DELETE are not DDL operations.",
       "source": "Syntax-Identify DDL Statements-A,D,E,F,H-NoPic-id196.txt"
-    },
-    {
-      "id": "sql-197",
-      "legacyId": 197,
-      "category": "Syntax",
-      "topic": "Inner Join Filter on",
-      "dialect": "SQL Server",
-      "prompt": "What employee rows satisfy the INNER JOIN condition including `DepartmentName = 'Sales'`?",
-      "contexts": [
-        {
-          "label": "Question data and SQL",
-          "text": "Employees\n+-------------+-------+-----+-----------------+\n| Employee ID | Name  | Age | Department Name |\n+-------------+-------+-----+-----------------+\n| 1           | John  | 25  | Sales           |\n| 2           | Alice | 30  | Finance         |\n| 3           | Mike  | 35  | Engineering     |\n+-------------+-------+-----+-----------------+\n\nDepartments\n+---------------+-----------------+\n| Department ID | Department Name |\n+---------------+-----------------+\n| 1             | Human Resources |\n| 2             | Marketing       |\n| 3             | Engineering     |\n| 4             | IT              |\n| 5             | Sales           |\n| 6             | Finance         |\n+---------------+-----------------+\n\nSELECT  a.EmployeeID,\n        a.Name,\n        a.Age,\n        b.DepartmentName\nFROM    Employees a INNER JOIN\n        Departments b ON a.DepartmentName = b.DepartmentName\n                         AND b.DepartmentName = 'Sales';",
-          "language": "text"
-        }
-      ],
-      "tables": [],
-      "choices": [
-        {
-          "id": "A",
-          "text": "John with department Sales only"
-        },
-        {
-          "id": "B",
-          "text": "Every employee with department Sales"
-        },
-        {
-          "id": "C",
-          "text": "Alice and Mike only"
-        },
-        {
-          "id": "D",
-          "text": "No employees"
-        }
-      ],
-      "correctAnswers": [
-        "A"
-      ],
-      "explanation": "Only John matches. The ON predicate requires both department-name equality and Sales; an inner join returns only matching row combinations.",
-      "source": "Syntax-Inner Join Filter on-B-Pic-id197.txt"
-    },
-    {
-      "id": "sql-198",
-      "legacyId": 198,
-      "category": "Syntax",
-      "topic": "Inner vs Outer",
-      "dialect": "SQL concepts",
-      "prompt": "How does an INNER JOIN differ from a LEFT OUTER JOIN?",
-      "contexts": [],
-      "tables": [],
-      "choices": [
-        {
-          "id": "A",
-          "text": "A LEFT JOIN also preserves unmatched left rows, extending right-side columns with NULL"
-        },
-        {
-          "id": "B",
-          "text": "An INNER JOIN preserves every left row unconditionally"
-        },
-        {
-          "id": "C",
-          "text": "A LEFT JOIN always returns every right row"
-        },
-        {
-          "id": "D",
-          "text": "An INNER JOIN never uses a matching condition"
-        }
-      ],
-      "correctAnswers": [
-        "A"
-      ],
-      "explanation": "An inner join returns matching row combinations. A left outer join also preserves unmatched left rows and supplies NULL for right-side columns.",
-      "source": "Syntax-Inner vs Outer-C-NoPic-id198.txt"
     },
     {
       "id": "sql-199",
@@ -6544,19 +5940,19 @@
       "choices": [
         {
           "id": "A",
-          "text": "John/Sales, Alice/NULL, and Mike/NULL"
+          "text": "All three employees; DepartmentName is Sales for John and NULL for Alice and Mike"
         },
         {
           "id": "B",
-          "text": "John/Sales only"
+          "text": "Only John, with DepartmentName set to Sales"
         },
         {
           "id": "C",
-          "text": "Every employee with Sales filled in"
+          "text": "All three employees, each with DepartmentName set to Sales"
         },
         {
           "id": "D",
-          "text": "No employees"
+          "text": "All three employees, with their original department names"
         }
       ],
       "correctAnswers": [
@@ -6677,82 +6073,41 @@
       "source": "Syntax-Outer Join Filter Where-B-Pic-id202.txt"
     },
     {
-      "id": "sql-203",
-      "legacyId": 203,
-      "category": "Syntax",
-      "topic": "Recursion Identify",
-      "dialect": "SQL Server",
-      "prompt": "What does the recursive CTE below calculate? Assume an acyclic hierarchy within the recursion limit.",
-      "contexts": [
-        {
-          "label": "SQL",
-          "text": ";WITH cte_Employees AS\n(\n    SELECT EmployeeID, Title, ManagerID, 0 AS Depth\n    FROM dbo.Employees\n    WHERE ManagerID IS NULL\n\n    UNION ALL\n\n    SELECT e.EmployeeID, e.Title, e.ManagerID, p.Depth + 1\n    FROM cte_Employees AS p\n    INNER JOIN dbo.Employees AS e\n        ON e.ManagerID = p.EmployeeID\n)\nSELECT e.EmployeeID,\n       e.Title,\n       e.ManagerID,\n       m.Title AS ManagerTitle,\n       e.Depth\nFROM cte_Employees AS e\nLEFT JOIN dbo.Employees AS m\n    ON m.EmployeeID = e.ManagerID\nORDER BY e.EmployeeID;",
-          "language": "sql"
-        }
-      ],
-      "tables": [],
-      "choices": [
-        {
-          "id": "A",
-          "text": "Walk a reporting hierarchy recursively and calculate depth"
-        },
-        {
-          "id": "B",
-          "text": "Normalize every Employees column"
-        },
-        {
-          "id": "C",
-          "text": "Find only duplicate employee names"
-        },
-        {
-          "id": "D",
-          "text": "Build a hash index"
-        }
-      ],
-      "correctAnswers": [
-        "A"
-      ],
-      "explanation": "It starts with employees whose ManagerID is NULL, then repeatedly finds their direct reports and increments Depth. The final join adds each manager's title.",
-      "source": "Syntax-Recursion Identify-C-Pic-id203.txt"
-    },
-    {
       "id": "sql-204",
       "legacyId": 204,
       "category": "Syntax",
       "topic": "SQL Procedural Extensions",
-      "dialect": "SQL concepts",
-      "prompt": "Which statements about SQL procedural facilities and standards are correct? Select all that apply.",
+      "dialect": "SQL Server",
+      "prompt": "Which statements about SQL Server are true? Select all that apply.",
       "contexts": [],
       "tables": [],
       "choices": [
         {
           "id": "A",
-          "text": "T-SQL is a Microsoft SQL dialect with procedural facilities"
+          "text": "It uses Transact-SQL (T-SQL)"
         },
         {
           "id": "B",
-          "text": "PL/SQL provides Oracle procedural facilities"
+          "text": "GO is a batch separator recognized by tools such as SSMS and sqlcmd, not a T-SQL statement"
         },
         {
           "id": "C",
-          "text": "PL/pgSQL provides PostgreSQL procedural facilities"
+          "text": "Every table must have a clustered index"
         },
         {
           "id": "D",
-          "text": "SQL/PSM is a SQL standard for persistent stored modules"
+          "text": "A stored procedure must explicitly contain a RETURN statement"
         },
         {
           "id": "E",
-          "text": "SQL/PSM is a proprietary language owned by MySQL"
+          "text": "A foreign key must reference a primary key"
         }
       ],
       "correctAnswers": [
         "A",
-        "B",
-        "C",
-        "D"
+        "B"
       ],
-      "explanation": "T-SQL, Oracle PL/SQL, and PostgreSQL PL/pgSQL provide procedural facilities. SQL/PSM is the ISO SQL standard for persistent stored modules, not a proprietary MySQL extension.",
+      "explanation": "SQL Server uses T-SQL. Client tools recognize `GO` to separate batches before sending them to the server. Tables can be heaps, stored procedures do not require an explicit `RETURN`, and foreign keys can reference eligible unique keys as well as primary keys.",
       "source": "Syntax-SQL Procedural Extensions-True-NoPic-id204.txt"
     },
     {
@@ -6828,39 +6183,6 @@
       "source": "Syntax-Union Multiple-E-Pic-id206.txt"
     },
     {
-      "id": "sql-207",
-      "legacyId": 207,
-      "category": "Syntax",
-      "topic": "Views Security Rows Columns",
-      "dialect": "SQL Server",
-      "prompt": "Which stored query object, defined with CREATE VIEW, can expose selected rows and columns under a suitable permission design?",
-      "contexts": [],
-      "tables": [],
-      "choices": [
-        {
-          "id": "A",
-          "text": "A view defined with CREATE VIEW"
-        },
-        {
-          "id": "B",
-          "text": "An execution-plan cache entry"
-        },
-        {
-          "id": "C",
-          "text": "A savepoint"
-        },
-        {
-          "id": "D",
-          "text": "A transaction log record"
-        }
-      ],
-      "correctAnswers": [
-        "A"
-      ],
-      "explanation": "A view can expose a limited interface to underlying data. Granting access through it while controlling base-table access can support a security design.",
-      "source": "Syntax-Views Security Rows Columns-A-NoPic-id207.txt"
-    },
-    {
       "id": "sql-208",
       "legacyId": 208,
       "category": "Syntax",
@@ -6868,6 +6190,11 @@
       "dialect": "SQL Server",
       "prompt": "What happens when an UPDATE targets RepID 1001 through a view restricted to RepID 2002?",
       "contexts": [
+        {
+          "label": "Execution assumptions",
+          "language": "text",
+          "text": "Assume the required tables and views exist as shown, permissions are sufficient, and no additional constraints or triggers affect the update."
+        },
         {
           "label": "Question data and SQL",
           "text": "CREATE VIEW vwReps AS\nSELECT RepID,\n       Name \nFROM   Reps\nWHERE  RepID = 2002;\nGO\n\nUPDATE vwReps\nSET    Name = 'Charles'\nWHERE  RepID = 1001;",
@@ -6886,11 +6213,11 @@
         },
         {
           "id": "C",
-          "text": "All reps are renamed"
+          "text": "The statement returns an error because RepID 1001 is excluded by the view’s filter"
         },
         {
           "id": "D",
-          "text": "Every view update is forbidden"
+          "text": "RepID 2002 is updated because it is the row selected by the view"
         }
       ],
       "correctAnswers": [
@@ -6908,6 +6235,11 @@
       "prompt": "In SQL Server, Reps.RepID is a primary key. Can this constant UPDATE change Reps.Name through the join view when RepID 1001 has two matching Regions rows?",
       "contexts": [
         {
+          "label": "Execution assumptions",
+          "language": "text",
+          "text": "Assume the required tables and views exist as shown, permissions are sufficient, and no additional constraints or triggers affect the update."
+        },
+        {
           "label": "Question data and SQL",
           "text": "Reps\n+--------+---------+\n| Rep ID |  Name   |\n+--------+---------+\n| 1001   | John    |\n| 2002   | Michael |\n| 3003   | Sarah   |\n| 4004   | Emily   |\n+--------+---------+\n\nRegions\n+--------+--------+\n| Rep ID | Region |\n+--------+--------+\n| 1001   | North  |\n| 1001   | East   |\n| 2002   | South  |\n| 3003   | East   |\n| 4004   | West   |\n+--------+--------+\n\nCREATE VIEW vwReps AS\nSELECT r.RepID,\n       r.Name \nFROM   Reps r INNER JOIN \n       Regions t on r.RepID = t.RepID;\nGO\n\nUPDATE vwReps\nSET    Name = 'Charles'\nWHERE  RepID = 1001;",
           "language": "text"
@@ -6917,19 +6249,11 @@
       "choices": [
         {
           "id": "A",
-          "text": "The update can change the underlying Reps row"
+          "text": "Yes, the update will succeed even though the view uses a join"
         },
         {
           "id": "B",
-          "text": "The one-to-many join automatically makes this constant update invalid"
-        },
-        {
-          "id": "C",
-          "text": "Every Regions row is renamed"
-        },
-        {
-          "id": "D",
-          "text": "An UPDATE cannot reference a view in SQL Server"
+          "text": "No, the update will fail because the view uses a join"
         }
       ],
       "correctAnswers": [
@@ -6947,6 +6271,11 @@
       "prompt": "In SQL Server, Reps.RepID is a primary key. What does this UPDATE through the join view do?",
       "contexts": [
         {
+          "label": "Execution assumptions",
+          "language": "text",
+          "text": "Assume the required tables and views exist as shown, permissions are sufficient, and no additional constraints or triggers affect the update."
+        },
+        {
           "label": "Question data and SQL",
           "text": "Reps\n+--------+---------+\n| Rep ID |  Name   |\n+--------+---------+\n| 1001   | John    |\n| 2002   | Michael |\n| 3003   | Sarah   |\n| 4004   | Emily   |\n+--------+---------+\n\nRegions\n+--------+--------+\n| Rep ID | Region |\n+--------+--------+\n| 1001   | North  |\n| 2002   | South  |\n| 3003   | East   |\n| 4004   | West   |\n+--------+--------+\n\nCREATE VIEW vwReps AS\nSELECT r.RepID,\n       r.Name \nFROM   Reps r INNER JOIN \n       Regions t on r.RepID = t.RepID;\nGO\n\nUPDATE vwReps\nSET    Name = 'Charles'\nWHERE  RepID = 1001;",
           "language": "text"
@@ -6956,19 +6285,19 @@
       "choices": [
         {
           "id": "A",
-          "text": "Reps.Name changes to Charles for RepID 1001"
+          "text": "Changes the name to Charles for RepID 1001 in Reps"
         },
         {
           "id": "B",
-          "text": "No view containing a join can be updated"
+          "text": "Returns an error because the view contains a join"
         },
         {
           "id": "C",
-          "text": "The UPDATE must also modify Regions"
+          "text": "Changes every name in Reps to Charles"
         },
         {
           "id": "D",
-          "text": "The database requires a cursor to perform the update"
+          "text": "Changes the name only in the view, leaving Reps unchanged"
         }
       ],
       "correctAnswers": [
@@ -6986,6 +6315,11 @@
       "prompt": "Assuming Reps contains RepID 1001, what does this update through a simple view do?",
       "contexts": [
         {
+          "label": "Execution assumptions",
+          "language": "text",
+          "text": "Assume the required tables and views exist as shown, permissions are sufficient, and no additional constraints or triggers affect the update."
+        },
+        {
           "label": "Question data and SQL",
           "text": "CREATE VIEW vwReps AS\nSELECT RepID,\n       Name \nFROM   Reps;\nGO\n\nUPDATE vwReps\nSET    Name = 'Charles'\nWHERE  RepID = 1001;",
           "language": "text"
@@ -6995,19 +6329,19 @@
       "choices": [
         {
           "id": "A",
-          "text": "The underlying Reps row is updated to Charles"
+          "text": "Updates Name to Charles in the underlying Reps row for RepID 1001"
         },
         {
           "id": "B",
-          "text": "WITH CHECK OPTION is mandatory for every update"
+          "text": "Returns an error because the view was created without WITH CHECK OPTION"
         },
         {
           "id": "C",
-          "text": "The update cannot succeed because all views are read-only"
+          "text": "You cannot update records using a view"
         },
         {
           "id": "D",
-          "text": "The view stores an independent copy, so Reps is unaffected"
+          "text": "Updates a separate copy of the row stored in the view, leaving Reps unchanged"
         }
       ],
       "correctAnswers": [
@@ -7015,114 +6349,6 @@
       ],
       "explanation": "It updates that row's Name to Charles in Reps. A directly updatable view can modify its underlying table without WITH CHECK OPTION.",
       "source": "Syntax-Views Updateable-B-Pic-id211.txt"
-    },
-    {
-      "id": "sql-212",
-      "legacyId": 212,
-      "category": "Syntax",
-      "topic": "Views Virtual Table",
-      "dialect": "SQL Server",
-      "prompt": "Which object is a saved query defined with CREATE VIEW and queried as a virtual table?",
-      "contexts": [],
-      "tables": [],
-      "choices": [
-        {
-          "id": "A",
-          "text": "A view"
-        },
-        {
-          "id": "B",
-          "text": "A row-level lock"
-        },
-        {
-          "id": "C",
-          "text": "A savepoint"
-        },
-        {
-          "id": "D",
-          "text": "An index hint"
-        }
-      ],
-      "correctAnswers": [
-        "A"
-      ],
-      "explanation": "A view provides a named query interface over underlying data. Its definition is stored; an ordinary view does not itself store a separate copy of its result.",
-      "source": "Syntax-Views Virtual Table-C-NoPic-id212.txt"
-    },
-    {
-      "id": "sql-213",
-      "legacyId": 213,
-      "category": "Syntax",
-      "topic": "Window Functions",
-      "dialect": "SQL Server",
-      "prompt": "For these four Sales rows, which option gives Quantity1, Quantity2, and Quantity3 in ascending SaleID order?",
-      "contexts": [
-        {
-          "label": "SQL",
-          "text": "SELECT SaleID, CustomerID, SaleDate, Quantity,\n       SUM(Quantity) OVER (PARTITION BY CustomerID\n           ORDER BY SaleDate, SaleID\n           ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS Quantity1,\n       SUM(Quantity) OVER (PARTITION BY CustomerID) AS Quantity2,\n       SUM(Quantity) OVER (ORDER BY SaleDate, SaleID\n           ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS Quantity3\nFROM dbo.Sales\nORDER BY SaleID;",
-          "language": "sql"
-        }
-      ],
-      "tables": [
-        {
-          "caption": "Sales",
-          "columns": [
-            "SaleID",
-            "CustomerID",
-            "SaleDate",
-            "Quantity"
-          ],
-          "rows": [
-            [
-              1,
-              1001,
-              "2023-01-01",
-              200
-            ],
-            [
-              2,
-              1001,
-              "2023-01-02",
-              100
-            ],
-            [
-              3,
-              2002,
-              "2023-01-03",
-              300
-            ],
-            [
-              4,
-              2002,
-              "2023-01-04",
-              100
-            ]
-          ]
-        }
-      ],
-      "choices": [
-        {
-          "id": "A",
-          "text": "Quantity1: 200/300/300/400; Quantity2: 300/300/400/400; Quantity3: 200/300/600/700"
-        },
-        {
-          "id": "B",
-          "text": "Quantity1: 200/300/600/700; Quantity2: 300/300/400/400; Quantity3: 200/300/300/400"
-        },
-        {
-          "id": "C",
-          "text": "All three columns are 700 on every row"
-        },
-        {
-          "id": "D",
-          "text": "All three columns restart for each customer"
-        }
-      ],
-      "correctAnswers": [
-        "A"
-      ],
-      "explanation": "Quantity1 restarts its running total for each customer: 200, 300, 300, 400. Quantity2 repeats each customer total: 300, 300, 400, 400. Quantity3 has no partition and accumulates over all dates: 200, 300, 600, 700.",
-      "source": "Syntax-Window Functions-A-Pic-id213.txt"
     },
     {
       "id": "sql-214",
@@ -7142,19 +6368,19 @@
       "choices": [
         {
           "id": "A",
-          "text": "Association or junction table"
+          "text": "A junction table linking books and authors in a many-to-many relationship"
         },
         {
           "id": "B",
-          "text": "A transaction-log table"
+          "text": "A lookup table defining the permitted types of authors"
         },
         {
           "id": "C",
-          "text": "A cursor work table"
+          "text": "A history table preserving earlier versions of book records"
         },
         {
           "id": "D",
-          "text": "A system allocation page"
+          "text": "A staging table holding book and author data before validation"
         }
       ],
       "correctAnswers": [
@@ -7179,15 +6405,15 @@
         },
         {
           "id": "B",
-          "text": "A transaction log"
+          "text": "Tally table or numbers table"
         },
         {
           "id": "C",
-          "text": "A deadlock graph"
+          "text": "Temporal history table"
         },
         {
           "id": "D",
-          "text": "An identity cache"
+          "text": "Periodic snapshot fact table"
         }
       ],
       "correctAnswers": [
@@ -7208,19 +6434,19 @@
       "choices": [
         {
           "id": "A",
-          "text": "A derived table in FROM"
+          "text": "A derived table defined in the FROM clause"
         },
         {
           "id": "B",
-          "text": "A CTE"
+          "text": "A common table expression (CTE)"
         },
         {
           "id": "C",
-          "text": "A table-value constructor used as a table source"
+          "text": "A VALUES clause used as a table source"
         },
         {
           "id": "D",
-          "text": "A persistent view definition"
+          "text": "A view created with CREATE VIEW"
         }
       ],
       "correctAnswers": [
@@ -7237,31 +6463,32 @@
       "category": "Table Types",
       "topic": "Durable Life of Session",
       "dialect": "SQL Server",
-      "prompt": "Which listed SQL Server object, when created at session scope, is session-local and automatically dropped no later than session end?",
+      "prompt": "In SQL Server, which table types can remain available across multiple batches within the same session? Select all that apply.",
       "contexts": [],
       "tables": [],
       "choices": [
         {
           "id": "A",
-          "text": "A local temporary table"
+          "text": "Local temporary table (#Temp)"
         },
         {
           "id": "B",
-          "text": "An external table"
+          "text": "Table variable (@Table)"
         },
         {
           "id": "C",
-          "text": "A table variable that remains available across GO"
+          "text": "Global temporary table (##Temp)"
         },
         {
           "id": "D",
-          "text": "A persistent view"
+          "text": "Common table expression (CTE)"
         }
       ],
       "correctAnswers": [
-        "A"
+        "A",
+        "C"
       ],
-      "explanation": "A session-scope local temporary table is automatically dropped at session end unless dropped earlier. A procedure-created local temporary table can have a shorter lifetime. External tables and views persist, while table variables have batch/module scope and do not survive GO.",
+      "explanation": "Temporary tables can remain available across batches in a session. Local temporary tables are session-local; global temporary tables can also be accessed by other sessions. Table variables are limited to their batch or module, while CTEs are limited to one statement.",
       "source": "Table Types-Durable Life of Session-B,E,H-NoPic-id217.txt"
     },
     {
@@ -7296,13 +6523,7 @@
       "topic": "SCD",
       "dialect": "SQL Server",
       "prompt": "Which dimensional-modeling pattern is illustrated by these customer-status versions?",
-      "contexts": [
-        {
-          "label": "SQL",
-          "text": "CREATE TABLE dbo.DimCustomerStatus\n(\n    CustomerStatusKey int IDENTITY(1,1) NOT NULL PRIMARY KEY,\n    CustomerID int NOT NULL,\n    CustomerStatus varchar(20) NOT NULL,\n    ValidFrom date NOT NULL,\n    ValidTo date NOT NULL,\n    CONSTRAINT UQ_DimCustomerStatus UNIQUE (CustomerID, ValidFrom),\n    CONSTRAINT CK_DimCustomerStatus_Dates CHECK (ValidFrom < ValidTo)\n);\n\nINSERT dbo.DimCustomerStatus\n    (CustomerID, CustomerStatus, ValidFrom, ValidTo)\nVALUES\n    (1001, 'Standard', '20230101', '20230117'),\n    (1001, 'Premium',  '20230117', '99991231');",
-          "language": "sql"
-        }
-      ],
+      "contexts": [],
       "tables": [
         {
           "caption": "Customer status versions",
@@ -7334,19 +6555,19 @@
       "choices": [
         {
           "id": "A",
-          "text": "A Type 2 slowly changing dimension"
+          "text": "Type 2 slowly changing dimension"
         },
         {
           "id": "B",
-          "text": "A single overwritten current-status row with no history"
+          "text": "Type 1 slowly changing dimension"
         },
         {
           "id": "C",
-          "text": "A database transaction log"
+          "text": "Type 3 slowly changing dimension"
         },
         {
           "id": "D",
-          "text": "A list of cursor positions"
+          "text": "Type 0 slowly changing dimension"
         }
       ],
       "correctAnswers": [
@@ -7367,19 +6588,19 @@
       "choices": [
         {
           "id": "A",
-          "text": "It binds a qualifying view definition to referenced objects and restricts invalidating changes"
+          "text": "Prevents changes to referenced objects that would invalidate the view"
         },
         {
           "id": "B",
-          "text": "It means every object stored in any schema is automatically schema-bound"
+          "text": "Prevents all inserts, updates, and deletes on the underlying tables"
         },
         {
           "id": "C",
-          "text": "It means the view has session lifetime"
+          "text": "Stores the view’s result physically and refreshes it automatically"
         },
         {
           "id": "D",
-          "text": "It automatically creates an indexed view without an index"
+          "text": "Restricts access to users who own the schema containing the view"
         }
       ],
       "correctAnswers": [
@@ -7400,19 +6621,19 @@
       "choices": [
         {
           "id": "A",
-          "text": "A query expression used as a table source in FROM and given an alias"
+          "text": "A subquery used as a table source in FROM and given an alias"
         },
         {
           "id": "B",
-          "text": "A physical table created permanently by every SELECT"
+          "text": "A table created and populated using SELECT INTO"
         },
         {
           "id": "C",
-          "text": "A subquery restricted to one scalar result"
+          "text": "A named query expression defined with WITH before a statement"
         },
         {
           "id": "D",
-          "text": "A query that cannot reference another query"
+          "text": "A query definition stored in the database using CREATE VIEW"
         }
       ],
       "correctAnswers": [
@@ -7420,41 +6641,6 @@
       ],
       "explanation": "A derived table is a query expression used as a table source in FROM and given an alias. It can return multiple rows and columns.",
       "source": "Table Types-Subquery vs Derived Table-C-NoPic-id221.txt"
-    },
-    {
-      "id": "sql-222",
-      "legacyId": 222,
-      "category": "Table Types",
-      "topic": "Table Best Description",
-      "dialect": "SQL Server",
-      "prompt": "Which statements describe capabilities of ordinary SQL Server base tables? Select all that apply.",
-      "contexts": [],
-      "tables": [],
-      "choices": [
-        {
-          "id": "A",
-          "text": "They have defined columns and constraints"
-        },
-        {
-          "id": "B",
-          "text": "Supported DML can change their data"
-        },
-        {
-          "id": "C",
-          "text": "Eligible tables can use partitioning and triggers"
-        },
-        {
-          "id": "D",
-          "text": "Every user can change every table regardless of permissions"
-        }
-      ],
-      "correctAnswers": [
-        "A",
-        "B",
-        "C"
-      ],
-      "explanation": "Ordinary base tables have declared structure and constraints, permit supported data modifications, and can use features such as partitioning and triggers when eligible. Permissions and table configuration control which modifications are actually allowed. Schema-scoped is not the same as explicitly schema-bound.",
-      "source": "Table Types-Table Best Description-F-NoPic-id222.txt"
     },
     {
       "id": "sql-223",
@@ -7468,19 +6654,19 @@
       "choices": [
         {
           "id": "A",
-          "text": "Use a variable of a user-defined table type with a matching READONLY parameter"
+          "text": "Declare a variable of a user-defined table type and pass it to a matching READONLY parameter"
         },
         {
           "id": "B",
-          "text": "Pass any anonymous table variable to any procedure parameter"
+          "text": "Declare a variable using DECLARE @Rows TABLE (...) and pass it to a parameter of any table type"
         },
         {
           "id": "C",
-          "text": "Pass a table name string and it automatically becomes tabular rows"
+          "text": "Pass the name of a temporary table to a varchar parameter"
         },
         {
           "id": "D",
-          "text": "A CTE remains available inside every later procedure call"
+          "text": "Declare a table-valued parameter using OUTPUT so the procedure can receive its rows"
         }
       ],
       "correctAnswers": [
@@ -7515,5 +6701,5 @@
       "source": "Table Types-Temporary Tables-True-NoPic-id224.txt"
     }
   ],
-  "revision": "a7df0cc37cb03dc4"
+  "revision": "24bff56a71c43c04"
 }
